@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 200 200" role="img" aria-label="微博图标">
+  <defs>
+    <linearGradient id="s1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fa8db"/>
+      <stop offset="1" stop-color="#1a73b8"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#s1)"/>
+  <ellipse cx="100" cy="102" rx="48" ry="31" fill="#ffffff"/>
+  <circle cx="100" cy="102" r="18" fill="#1a73b8"/>
+  <circle cx="93" cy="95" r="6" fill="#ffffff"/>
+  <circle cx="146" cy="62" r="9" fill="#ffffff" opacity="0.55"/>
+</svg>

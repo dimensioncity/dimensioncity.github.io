@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimension City - 次元城市 -</title>
+<meta name="description" content="000">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="stylesheet" href="css/style.css">
+<!-- ==================== 手机访问自动跳转手机版 ==================== -->
+<script>
+(function () {
+  try {
+    /* 清理旧版本留下的永久标记，恢复手机访问时的自动跳转 */
+    localStorage.removeItem("dc-force-desktop");
+    if (sessionStorage.getItem("dc-force-desktop") === "1") {
+      return;
+    }
+  } catch (e) {}
+  if (/Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent) &&
+      location.href.indexOf("desktop=1") === -1) {
+    location.replace("mobile/index.html" + location.hash);
+  }
+})();
+</script>
+</head>
+<body class="home-page">
+
+<!-- ==================== 1. 页眉 ==================== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img src="images/contact-01.png" alt="000" width="225" class="brand-logo">
+    </a>
+    <div class="header-meta">
+      <span id="clockDate">现在是北京时间</span>
+      <span class="header-time" id="clockTime">00时00分00秒</span>
+      <span class="header-lunar" id="clockLunar">农历</span>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== 2. 导航栏 ==================== -->
+<nav class="site-nav" aria-label="主导航">
+  <div class="container nav-inner">
+    <ul class="nav-list">
+      <li><a class="is-active" href="#home">首页</a></li>
+      <li><a href="info.html">信息中心</a></li>
+      <li><a href="download.html">下载链接</a></li>
+      <li><a href="#">问题建议</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">联系方式</a>
+  </div>
+</nav>
+
+<!-- ==================== 3. 主页大图 ==================== -->
+<section class="hero" id="home">
+  <img class="hero-bg" src="images/hero.svg" alt="蓝绿色调的城市天际线插画">
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <p class="hero-kicker">Welcome to Dimension City</p>
+    <h1>眼见方圆</h1>
+    <p class="hero-desc">这里是次元城市</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#features">我们的优势</a>
+      <a class="btn btn-ghost" href="#contact">我们的角色</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 4. 图文模块（奇数项左图右文，偶数项左文右图） ==================== -->
+<section class="section features" id="features">
+  <div class="container">
+
+    <!-- 图文 01：左图右文 -->
+    <article class="media-row">
+      <figure class="media-figure">
+        <img src="images/72D3E97C39A981472FE1FD924EFA472F.jpg" alt="城市街区与建筑的插画">
+      </figure>
+      <div class="media-body">
+        <h3>这里还未准备好ToT</h3>
+        <p>这里还未准备好ToT</p>
+      </div>
+    </article>
+
+    <!-- 图文 02：左文右图 -->
+    <article class="media-row media-row--reverse">
+      <figure class="media-figure">
+        <img src="images/E6E972E45586674EC9590D0A413119A8.jpg" alt="界面设计与数据卡片的插画">
+      </figure>
+      <div class="media-body">
+        <h3>这里还未准备好ToT</h3>
+        <p>这里还未准备好ToT</p>
+      </div>
+    </article>
+
+    <!-- 图文 03：左图右文 -->
+    <article class="media-row">
+      <figure class="media-figure">
+        <img src="images/3C49C90D4A030FF7804C91CB59B1BB0D.jpg" alt="绿色叶子与城市生活的插画">
+      </figure>
+      <div class="media-body">
+        <h3>这里还未准备好ToT</h3>
+        <p>这里还未准备好ToT</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ==================== 5. 四栏介绍栏 ==================== -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-head">
+      <h2>我们的角色</h2>
+      <p class="section-desc">Our Characters</p>
+    </div>
+
+    <div class="four-grid">
+      <!-- 第一栏：上图下文 -->
+      <div class="four-card">
+        <img class="four-img" src="images/4DE5113B6A449684C70A3CA169D1D195.jpg" alt="夏燕未来">
+        <div class="four-body">
+          <h3>夏燕 未来</h3>
+          <p>Kaen Mirai</p><br>
+          <p style="text-align: left">暂无介绍ToT</p>
+        </div>
+      </div>
+      <!-- 第二栏：上图下文 -->
+      <div class="four-card">
+        <img class="four-img" src="images/952410BFFFCD1EF2956670D37765B38B.jpg" alt="夏燕智">
+        <div class="four-body">
+          <h3>夏燕 智</h3>
+          <p>Kaen Tomo</p><br>
+          <p style="text-align: left">暂无介绍ToT</p>
+        </div>
+      </div>
+      <!-- 第三栏：上图下文 -->
+      <div class="four-card">
+        <img class="four-img" src="images/2D43187058ECD4F6A95F280C91D63794.jpg" alt="夏燕芯阳">
+        <div class="four-body">
+          <h3>夏燕 芯阳</h3>
+          <p>Kaen Shinhi</p><br>
+          <p style="text-align: left">暂无介绍ToT</p>
+        </div>
+      </div>
+      <!-- 第四栏：上图下文 -->
+      <div class="four-card">
+        <img class="four-img" src="images/FFA1199B691FA6AF0B7FEDD14F09CA00.jpg" alt="夏燕凌心">
+        <div class="four-body">
+          <h3>夏燕 凌心</h3>
+          <p>Kaen Ryoushin</p><br>
+          <p style="text-align: left">暂无介绍ToT</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 6. 友情链接 ==================== -->
+<section class="section engines" id="links">
+  <div class="container">
+    <div class="section-head">
+      <h2>友情链接</h2>
+      <p class="section-desc">FRIEND LINKS</p>
+    </div>
+
+    <!-- 将下方 href="#" 替换为友情站点地址 -->
+    <div class="engine-grid">
+      <a class="engine-card" href="https://www.kivotos.cc/zh-Hans/" aria-label="友情链接一">
+        <img src="images/kivotosrailway.svg" alt="友情链接一" height="40">
+      </a>
+      <a class="engine-card" href="https://project-neko.cn/" aria-label="友情链接二">
+        <img src="images/community-logo-zh-480-LaFQQyom.png" alt="友情链接二" height="150">
+      </a>
+      <a class="engine-card" href="https://xuelin-sherlyn.com/" aria-label="友情链接三">
+        <img src="images/sherlyn-logo-CznPN1_y.png" alt="友情链接三" height="75">
+      </a>
+      <a class="engine-card" href="https://www.kivo.wiki/" aria-label="友情链接四">
+        <p style="text-align: center">基沃托斯古书馆<br>（不算做是友情链接吧……）</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 7. 联系方式（两项） ==================== -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2>联系方式</h2>
+      <p class="section-desc">CONTACT</p>
+    </div>
+
+    <div class="contact-cols">
+      <a class="contact-item" href="#">QQ</a>
+      <a class="contact-item" href="https://qun.qq.com/universal-share/share?ac=1&authKey=%2BfCn7TofwOw0VYYuYgMRkknlCzq5CxKjFalMEZivrz5tOwqXJxMRbNc6s%2BEA1cIO&busi_data=eyJncm91cENvZGUiOiIxNTQ3NTE5NTUiLCJ0b2tlbiI6IkdHeWJWNXpqaUY4QVVQYmtRZ2FHOWZJZDFyWFFnaFVaRC91dE56TzNDejE0bmNtaEZKa2V0aUx3cDhMMnA2MGIiLCJ1aW4iOiIzNjcxMjU5OTkwIn0%3D&data=VP9ZEnSf-DGgNVpQURuIBMpl65saIG3Q57FE8hg77zrVmg3msu6Xvsk7HjDz83-I281c_KhCYv67NNLQ1-DlWA&svctype=4&tempid=h5_group_info">被窝群</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 8. 社交媒体（三栏图片） ==================== -->
+<section class="section social" id="social">
+  <div class="container">
+    <div class="section-head">
+      <h2>社交媒体</h2>
+      <p class="section-desc">SOCIAL MEDIA</p>
+    </div>
+
+    <div class="social-cols">
+      <a class="social-card" href="https://space.bilibili.com/3546714013174164" aria-label="微博">
+        <img src="images/db28ea2ab5bd306a382ff4310ca2bf7c9d2e3db3.png" alt="B站" height="70">
+      </a>
+      <a class="social-card" href="https://xhslink.com/o/4LWY6Ng6HXY" aria-label="知乎">
+        <img src="images/下载.png" alt="小红书" height="70">
+      </a>
+      <a class="social-card" href="images/311E2322613A2B627FF43F27675379D0.png" aria-label="GitHub">
+        <img src="images/bg_logo.200b682a260.svg" alt="公众号">
+	  <p style="text-align: center">(公众号)</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 9. 页脚（灰色） ==================== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="copyright">@Dimension City©2024-2026 版权所有 网站部分图片为AI生成，请注意识别</p>
+  </div>
+</footer>
+
+<!-- 右下角回到顶部按钮 -->
+<a class="to-top" id="toTop" href="#home" aria-label="回到顶部">
+  <img src="images/to-top.svg" alt="回到顶部">
+</a>
+
+<!-- 右下角复制按钮：随机复制一段内容 -->
+<button class="copy-btn" id="copyBtn" type="button" aria-label="复制随机内容">
+  <img src="images/copy.svg" alt="">
+  <span class="copy-tip" id="copyTip">已复制</span>
+</button>
+
+<!-- ==================== 左下角音乐播放器（网易云歌单） ==================== -->
+<!-- 在 data-playlist 里填入歌单链接或歌单 ID，例如：https://music.163.com/#/playlist?id=24381616 或 24381616 -->
+<div class="music-player" id="musicPlayer" data-playlist="https://music.163.com/playlist?id=18726655420&uct2=U2FsdGVkX19OVtL3HRQkEyQAIzCSSIoh24GbWcCm798=">
+  <button class="music-toggle" id="musicToggle" type="button" aria-expanded="false" aria-controls="musicPanel" aria-label="打开音乐播放器">
+    <span class="music-note">♪</span>
+  </button>
+  <div class="music-panel" id="musicPanel" hidden>
+    <div class="music-panel-head">
+      <span class="music-panel-title">网易云音乐歌单</span>
+      <button class="music-close" id="musicClose" type="button" aria-label="收起播放器">×</button>
+    </div>
+    <div class="music-body" id="musicBody"></div>
+  </div>
+</div>
+
+<!-- ==================== 10. 随机名言底栏（固定在浏览器底部） ==================== -->
+<aside class="quote-bar" aria-label="随机励志名言">
+  <p class="quote-text">
+    <span id="quoteContent">天行健，君子以自强不息。</span>
+    <span class="quote-source" id="quoteSource">—— 摘自《周易》</span>
+  </p>
+</aside>
+
+<script>
+/* 名言库：可自由增删，格式为 { text: "名言内容", source: "摘自出处" } */
+var quotes = [
+  { text: "天行健，君子以自强不息。", source: "摘自《周易》" },
+  { text: "宝剑锋从磨砺出，梅花香自苦寒来。", source: "摘自《警世贤文》" },
+  { text: "不积跬步，无以至千里；不积小流，无以成江海。", source: "摘自《荀子·劝学》" },
+  { text: "千磨万击还坚劲，任尔东西南北风。", source: "摘自郑燮《竹石》" },
+  { text: "长风破浪会有时，直挂云帆济沧海。", source: "摘自李白《行路难》" },
+  { text: "路漫漫其修远兮，吾将上下而求索。", source: "摘自屈原《离骚》" },
+  { text: "业精于勤，荒于嬉；行成于思，毁于随。", source: "摘自韩愈《进学解》" },
+  { text: "少年易老学难成，一寸光阴不可轻。", source: "摘自朱熹《偶成》" },
+  { text: "有志者，事竟成。", source: "摘自《后汉书·耿弇传》" },
+  { text: "天生我材必有用，千金散尽还复来。", source: "摘自李白《将进酒》" }
+];
+
+(function () {
+  var contentEl = document.getElementById("quoteContent");
+  var sourceEl = document.getElementById("quoteSource");
+  var currentIndex = -1;
+
+  function showRandomQuote() {
+    var nextIndex = Math.floor(Math.random() * quotes.length);
+    if (quotes.length > 1) {
+      while (nextIndex === currentIndex) {
+        nextIndex = Math.floor(Math.random() * quotes.length);
+      }
+    }
+    currentIndex = nextIndex;
+    contentEl.textContent = quotes[nextIndex].text;
+    sourceEl.textContent = "—— " + quotes[nextIndex].source;
+  }
+
+  showRandomQuote();
+  window.setInterval(showRandomQuote, 10000); /* 每 10 秒随机切换一条 */
+})();
+
+/* 页眉日期与时间：自动更新，时间格式为「（）时（）分（）秒」 */
+(function () {
+  var dateEl = document.getElementById("clockDate");
+  var timeEl = document.getElementById("clockTime");
+  var lunarEl = document.getElementById("clockLunar");
+  var weekNames = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  var lunarMonthTexts = ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"];
+  var lunarMonthNames = ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"];
+  var lunarDayNames = ["初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
+    "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
+    "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"];
+
+  function pad(num) {
+    return num < 10 ? "0" + num : "" + num;
+  }
+
+  /* 借助浏览器内置的中国农历历法换算，输出如「农历十一月初五」 */
+  function getLunarText(date) {
+    try {
+      var formatter = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", { month: "long", day: "numeric" });
+      var parts = formatter.formatToParts(date);
+      var month = 0;
+      var day = 0;
+      var isLeap = false;
+
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === "month") {
+          var monthText = parts[i].value;
+          if (monthText.indexOf("闰") !== -1) {
+            isLeap = true;
+            monthText = monthText.replace("闰", "");
+          }
+          var monthNum = monthText.match(/\d+/);
+          month = monthNum ? parseInt(monthNum[0], 10) : lunarMonthTexts.indexOf(monthText) + 1;
+        } else if (parts[i].type === "day") {
+          day = parseInt(parts[i].value, 10);
+        }
+      }
+
+      if (!month || !day) {
+        return "";
+      }
+      return "农历" + (isLeap ? "闰" : "") + lunarMonthNames[month - 1] + lunarDayNames[day - 1];
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function updateClock() {
+    var now = new Date();
+    dateEl.textContent = "现在是北京时间 " + now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日 " + weekNames[now.getDay()];
+    timeEl.textContent = pad(now.getHours()) + "时" + pad(now.getMinutes()) + "分" + pad(now.getSeconds()) + "秒";
+
+    var lunarText = getLunarText(now);
+    lunarEl.textContent = lunarText;
+    lunarEl.style.display = lunarText ? "" : "none";
+  }
+
+  updateClock();
+  window.setInterval(updateClock, 1000);
+})();
+
+/* 右下角回到顶部按钮：向下滚动 300px 后出现 */
+(function () {
+  var toTop = document.getElementById("toTop");
+
+  function toggleToTop() {
+    if (window.pageYOffset > 300) {
+      toTop.classList.add("is-visible");
+    } else {
+      toTop.classList.remove("is-visible");
+    }
+  }
+
+  window.addEventListener("scroll", toggleToTop);
+  toggleToTop();
+})();
+
+/* 右下角复制按钮：随机复制一条内容，受 config.txt 的 copy 开关与纪念日控制 */
+(function () {
+  var btn = document.getElementById("copyBtn");
+  if (!btn) {
+    return;
+  }
+  var tip = document.getElementById("copyTip");
+  var texts = [
+    "%%32|5x636B7xE8jjmcnGnPp5rktCuyx7x9zn;0a0s5O5zfcjOp9tUwWx3;tT;",
+    "%%29|0B0w1xeFgvjeooq0v8w7yJ;0njzkpn6pNpVrPsj;hDnmoDtU;",
+    "%%36|5O5x7xEanPqDrkvnwj;2h2l5Z667m7sg3nHp9quqzwh;2p7a;",
+    "%%32|5C5xrktC;p9pVquqYtGtJvlw8x1x2x3yP;tM;7awc"
+  ];
+  var timer = null;
+
+  /* 复制结果提示，1.6 秒后自动消失 */
+  function showTip(text) {
+    tip.textContent = text;
+    btn.classList.add("is-copied");
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () {
+      btn.classList.remove("is-copied");
+    }, 1600);
+  }
+
+  /* 不支持 Clipboard API 时的兼容写法 */
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {}
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  btn.addEventListener("click", function () {
+    var text = texts[Math.floor(Math.random() * texts.length)];
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        showTip("已复制");
+      }).catch(function () {
+        showTip(fallbackCopy(text) ? "已复制" : "复制失败");
+      });
+    } else {
+      showTip(fallbackCopy(text) ? "已复制" : "复制失败");
+    }
+  });
+
+  /* hero.js 读取 config.txt 后通过 dccopychange 事件通知显示或隐藏 */
+  document.addEventListener("dccopychange", function (event) {
+    btn.hidden = !event.detail.enabled;
+  });
+})();
+
+/* 左下角网易云音乐播放器：从 data-playlist 读取歌单链接或歌单 ID
+   支持 https://music.163.com/#/playlist?id=123456、https://music.163.com/playlist?id=123456
+   或直接填写纯数字歌单 ID；留空时面板内会提示如何填写 */
+(function () {
+  var player = document.getElementById("musicPlayer");
+  if (!player) {
+    return;
+  }
+  var toggle = document.getElementById("musicToggle");
+  var panel = document.getElementById("musicPanel");
+  var body = document.getElementById("musicBody");
+  var closeBtn = document.getElementById("musicClose");
+  var loaded = false;
+
+  /* 从链接或纯 ID 中取出歌单 ID */
+  function getPlaylistId() {
+    var value = (player.getAttribute("data-playlist") || "").replace(/\s+/g, "");
+    if (/^\d+$/.test(value)) {
+      return value;
+    }
+    var match = value.match(/[?&#]id=(\d+)/) || value.match(/\/playlist\/(\d+)/);
+    return match ? match[1] : "";
+  }
+
+  /* 页面加载后立即创建 iframe（auto=1），进入页面即尝试自动播放 */
+  function buildPlayer() {
+    if (loaded) {
+      return;
+    }
+    var id = getPlaylistId();
+    if (!id) {
+      body.innerHTML = '<p class="music-tip">请在 index.html 中给 data-playlist 填写网易云歌单链接或歌单 ID。</p>';
+      return;
+    }
+
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://music.163.com/outchain/player?type=0&id=" + id + "&auto=1&height=430";
+    iframe.width = "100%";
+    iframe.height = "430";
+    iframe.frameBorder = "0";
+    iframe.allow = "autoplay; encrypted-media";
+    iframe.title = "网易云音乐歌单";
+    body.appendChild(iframe);
+
+    var link = document.createElement("a");
+    link.className = "music-link";
+    link.href = "https://music.163.com/#/playlist?id=" + id;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "在网易云音乐中打开歌单";
+    body.appendChild(link);
+
+    loaded = true;
+  }
+
+  function setOpen(open) {
+    player.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.hidden = !open;
+    if (open) {
+      buildPlayer();
+    }
+  }
+
+  toggle.addEventListener("click", function () {
+    setOpen(panel.hidden);
+  });
+
+  closeBtn.addEventListener("click", function () {
+    setOpen(false);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      setOpen(false);
+    }
+  });
+
+  /* 是否显示并播放：hero.js 读取 config.txt 后通过 dcmusicchange 事件通知
+     music=on 强制播放；off 关闭；auto（默认）在纪念日当天不播放 */
+  function applyMusicEnabled(enabled) {
+    player.hidden = !enabled;
+    if (!enabled) {
+      setOpen(false);
+      body.innerHTML = "";
+      loaded = false;
+      return;
+    }
+    buildPlayer();
+  }
+
+  document.addEventListener("dcmusicchange", function (event) {
+    applyMusicEnabled(event.detail.enabled);
+  });
+})();
+</script>
+
+<!-- 头图按四季、昼夜与节日自动切换 -->
+<script src="js/hero.js"></script>
+
+</body>
+</html>

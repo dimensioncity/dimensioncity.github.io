@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="社区运营插画">
+  <defs>
+    <linearGradient id="c4bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef9f4"/>
+      <stop offset="1" stop-color="#eef7fc"/>
+    </linearGradient>
+    <linearGradient id="c4blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fa8db"/>
+      <stop offset="1" stop-color="#1a73b8"/>
+    </linearGradient>
+    <linearGradient id="c4green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#63cf9c"/>
+      <stop offset="1" stop-color="#1f9d68"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#c4bg)"/>
+  <circle cx="90" cy="90" r="46" fill="#ffffff" opacity="0.65"/>
+  <circle cx="554" cy="86" r="36" fill="#ffffff" opacity="0.6"/>
+
+  <path d="M190 250 Q 320 178 450 250" stroke="#1a73b8" stroke-width="3" stroke-dasharray="9 11" fill="none" opacity="0.4"/>
+  <path d="M170 276 Q 320 208 470 276" stroke="#1f9d68" stroke-width="3" stroke-dasharray="9 11" fill="none" opacity="0.35"/>
+
+  <g>
+    <circle cx="200" cy="240" r="32" fill="url(#c4blue)"/>
+    <rect x="152" y="278" width="96" height="90" rx="46" fill="url(#c4blue)"/>
+    <circle cx="200" cy="238" r="32" fill="#ffffff" opacity="0.12"/>
+  </g>
+
+  <g>
+    <circle cx="320" cy="206" r="40" fill="url(#c4green)"/>
+    <rect x="260" y="248" width="120" height="112" rx="56" fill="url(#c4green)"/>
+    <circle cx="320" cy="204" r="40" fill="#ffffff" opacity="0.12"/>
+  </g>
+
+  <g>
+    <circle cx="440" cy="240" r="32" fill="url(#c4blue)"/>
+    <rect x="392" y="278" width="96" height="90" rx="46" fill="url(#c4blue)"/>
+    <circle cx="440" cy="238" r="32" fill="#ffffff" opacity="0.12"/>
+  </g>
+
+  <rect x="0" y="350" width="640" height="50" fill="#dcebf5"/>
+
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="200" cy="150" r="5"/>
+    <circle cx="320" cy="118" r="6"/>
+    <circle cx="440" cy="150" r="5"/>
+  </g>
+</svg>

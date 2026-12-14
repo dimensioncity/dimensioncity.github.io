@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="社区居民与协作网络的插画">
+  <defs>
+    <linearGradient id="f4bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef7fc"/>
+      <stop offset="1" stop-color="#f2fcf7"/>
+    </linearGradient>
+    <linearGradient id="f4blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fa8db"/>
+      <stop offset="1" stop-color="#1a73b8"/>
+    </linearGradient>
+    <linearGradient id="f4green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#63cf9c"/>
+      <stop offset="1" stop-color="#1f9d68"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#f4bg)"/>
+  <circle cx="120" cy="130" r="70" fill="#ffffff" opacity="0.65"/>
+  <circle cx="690" cy="110" r="50" fill="#ffffff" opacity="0.6"/>
+  <circle cx="700" cy="470" r="80" fill="#d8f2e5" opacity="0.6"/>
+
+  <path d="M200 360 Q 400 250 600 360" stroke="#1a73b8" stroke-width="3" stroke-dasharray="10 12" fill="none" opacity="0.4"/>
+  <path d="M180 390 Q 400 285 620 390" stroke="#1f9d68" stroke-width="3" stroke-dasharray="10 12" fill="none" opacity="0.35"/>
+
+  <g>
+    <circle cx="215" cy="352" r="40" fill="url(#f4blue)"/>
+    <rect x="155" y="398" width="120" height="112" rx="56" fill="url(#f4blue)"/>
+    <circle cx="215" cy="350" r="40" fill="#ffffff" opacity="0.12"/>
+  </g>
+
+  <g>
+    <circle cx="400" cy="300" r="50" fill="url(#f4green)"/>
+    <rect x="325" y="352" width="150" height="145" rx="70" fill="url(#f4green)"/>
+    <circle cx="400" cy="298" r="50" fill="#ffffff" opacity="0.12"/>
+  </g>
+
+  <g>
+    <circle cx="585" cy="352" r="40" fill="url(#f4blue)"/>
+    <rect x="525" y="398" width="120" height="112" rx="56" fill="url(#f4blue)"/>
+    <circle cx="585" cy="350" r="40" fill="#ffffff" opacity="0.12"/>
+  </g>
+
+  <rect x="0" y="505" width="800" height="95" fill="#dcebf5"/>
+
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="200" cy="200" r="6"/>
+    <circle cx="400" cy="170" r="8"/>
+    <circle cx="600" cy="200" r="6"/>
+  </g>
+
+  <g fill="#1a73b8" opacity="0.2">
+    <circle cx="90" cy="440" r="7"/>
+    <circle cx="720" cy="300" r="6"/>
+  </g>
+</svg>

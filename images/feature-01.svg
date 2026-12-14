@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="城市街区与建筑的插画">
+  <defs>
+    <linearGradient id="f1bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8f4fd"/>
+      <stop offset="1" stop-color="#f3fcf7"/>
+    </linearGradient>
+    <linearGradient id="f1blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6cb6e6"/>
+      <stop offset="1" stop-color="#1c6fa9"/>
+    </linearGradient>
+    <linearGradient id="f1green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#79dda9"/>
+      <stop offset="1" stop-color="#1b9661"/>
+    </linearGradient>
+    <pattern id="f1win" width="30" height="38" patternUnits="userSpaceOnUse">
+      <rect x="6" y="9" width="12" height="16" rx="2" fill="#ffffff" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#f1bg)"/>
+  <circle cx="660" cy="120" r="70" fill="#ffffff" opacity="0.65"/>
+  <circle cx="660" cy="120" r="46" fill="#bfe6d3" opacity="0.7"/>
+
+  <g fill="#c2e0f3">
+    <rect x="40" y="300" width="90" height="300" rx="4"/>
+    <rect x="150" y="250" width="70" height="350" rx="4"/>
+    <rect x="240" y="330" width="100" height="270" rx="4"/>
+    <rect x="360" y="270" width="80" height="330" rx="4"/>
+    <rect x="460" y="320" width="110" height="280" rx="4"/>
+    <rect x="590" y="240" width="90" height="360" rx="4"/>
+    <rect x="700" y="300" width="80" height="300" rx="4"/>
+  </g>
+
+  <g>
+    <rect x="90" y="360" width="150" height="240" rx="6" fill="url(#f1blue)"/>
+    <rect x="90" y="360" width="150" height="240" rx="6" fill="url(#f1win)"/>
+    <rect x="270" y="300" width="170" height="300" rx="6" fill="url(#f1blue)"/>
+    <rect x="270" y="300" width="170" height="300" rx="6" fill="url(#f1win)"/>
+    <rect x="470" y="240" width="180" height="360" rx="6" fill="url(#f1blue)"/>
+    <rect x="470" y="240" width="180" height="360" rx="6" fill="url(#f1win)"/>
+  </g>
+
+  <g>
+    <rect x="250" y="286" width="210" height="16" rx="8" fill="url(#f1green)"/>
+    <rect x="450" y="226" width="220" height="16" rx="8" fill="url(#f1green)"/>
+    <circle cx="470" cy="214" r="14" fill="#2bb37a"/>
+    <circle cx="505" cy="220" r="10" fill="#57c995"/>
+    <circle cx="270" cy="274" r="11" fill="#2bb37a"/>
+  </g>
+
+  <rect x="0" y="540" width="800" height="60" fill="#dcefe4"/>
+
+  <g>
+    <rect x="680" y="500" width="10" height="40" rx="5" fill="#1b7a52"/>
+    <circle cx="685" cy="480" r="30" fill="url(#f1green)"/>
+    <rect x="735" y="512" width="8" height="30" rx="4" fill="#1b7a52"/>
+    <circle cx="739" cy="498" r="22" fill="#4ec98f"/>
+  </g>
+
+  <g fill="#1a73b8" opacity="0.18">
+    <circle cx="70" cy="120" r="7"/>
+    <circle cx="110" cy="150" r="4"/>
+    <circle cx="720" cy="420" r="6"/>
+  </g>
+</svg>

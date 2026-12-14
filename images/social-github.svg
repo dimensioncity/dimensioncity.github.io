@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 200 200" role="img" aria-label="GitHub 图标">
+  <defs>
+    <linearGradient id="s3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3b5e"/>
+      <stop offset="1" stop-color="#157a56"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#s3)"/>
+  <path d="M82 76 L54 100 L82 124" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 76 L146 100 L118 124" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="108" y1="70" x2="92" y2="130" stroke="#7fe3b0" stroke-width="9" stroke-linecap="round"/>
+</svg>

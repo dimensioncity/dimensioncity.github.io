@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="界面设计与数据卡片的插画">
+  <defs>
+    <linearGradient id="f2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef8ff"/>
+      <stop offset="1" stop-color="#e9fbf3"/>
+    </linearGradient>
+    <linearGradient id="f2green" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#41c78d"/>
+      <stop offset="1" stop-color="#1f9d68"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#f2bg)"/>
+  <circle cx="120" cy="120" r="80" fill="#ffffff" opacity="0.6"/>
+  <circle cx="700" cy="480" r="110" fill="#d8f2e5" opacity="0.7"/>
+  <circle cx="680" cy="140" r="26" fill="#ffffff" opacity="0.8"/>
+
+  <g transform="rotate(-5 400 300)">
+    <rect x="229" y="157" width="370" height="330" rx="22" fill="#0b3b5e" opacity="0.10"/>
+    <rect x="215" y="135" width="370" height="330" rx="22" fill="#ffffff"/>
+
+    <path d="M237 135 H563 A22 22 0 0 1 585 157 V211 H215 V157 A22 22 0 0 1 237 135 Z" fill="#1a73b8"/>
+    <circle cx="255" cy="173" r="8" fill="#ffffff" opacity="0.85"/>
+    <circle cx="281" cy="173" r="8" fill="#7fe3b0"/>
+    <circle cx="307" cy="173" r="8" fill="#ffffff" opacity="0.45"/>
+
+    <rect x="255" y="245" width="180" height="16" rx="8" fill="#0b3b5e"/>
+    <rect x="255" y="277" width="270" height="10" rx="5" fill="#dbe7ef"/>
+    <rect x="255" y="300" width="230" height="10" rx="5" fill="#dbe7ef"/>
+    <rect x="255" y="323" width="250" height="10" rx="5" fill="#dbe7ef"/>
+
+    <rect x="255" y="385" width="42" height="60" rx="8" fill="#bfe4d2"/>
+    <rect x="310" y="360" width="42" height="85" rx="8" fill="#63cf9c"/>
+    <rect x="365" y="335" width="42" height="110" rx="8" fill="#1f9d68"/>
+    <rect x="420" y="310" width="42" height="135" rx="8" fill="url(#f2green)"/>
+
+    <circle cx="520" cy="400" r="38" fill="#e9f4fc"/>
+    <path d="M520 362 A38 38 0 0 1 555 420" stroke="#1a73b8" stroke-width="10" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#1a73b8" opacity="0.2">
+    <circle cx="80" cy="430" r="9"/>
+    <circle cx="120" cy="470" r="5"/>
+    <circle cx="720" cy="330" r="7"/>
+  </g>
+</svg>
