@@ -878,7 +878,7 @@ body.is-memorial .to-top {
 
 .social-cols {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 22px;
 }
 
@@ -1273,6 +1273,12 @@ body.is-memorial .to-top {
 
   .article-nav-list li + li {
     margin-top: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .social-cols {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

@@ -126,21 +126,22 @@ button {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 12px;
-  padding: 10px 16px;
+  padding: 20px 16px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
+  width: 100%;
 }
 
-/* 手机版 logo：按原图比例完整显示，不裁切、不变形
-   宽度随页眉可用宽度自适应，高度由原图比例自动计算 */
+/* 手机版 logo：宽度自动适应页眉，但不超过页眉宽度的 30%
+   高度按原图比例自动计算，不裁切、不变形，页眉上下各留一点白 */
 .brand-logo {
   display: block;
   width: 100%;
-  max-width: 360px;
+  max-width: 30%;
   height: auto;
 }
 
@@ -1189,11 +1190,7 @@ body.is-memorial .to-top {
   }
 
   .header-inner {
-    padding: 8px 14px;
-  }
-
-  .brand-logo {
-    max-width: 100%;
+    padding: 18px 14px;
   }
 
   .header-time {
