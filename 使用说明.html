@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MTR LCD 编辑器 · 使用说明书</title>
+<style>
+  :root {
+    --accent: #2d7ff0;
+    --accent-soft: #e8f1ff;
+    --text: #1b2c42;
+    --sub: #64748b;
+    --border: #d6e3f4;
+    --bg: #f1f6fd;
+    --card: #ffffff;
+    --warn: #b45309;
+    --warn-soft: #fff7e6;
+    --ok: #0f7b4f;
+    --ok-soft: #eafaf2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .page { max-width: 920px; margin: 0 auto; padding: 32px 24px 72px; }
+
+  header.cover {
+    background: linear-gradient(135deg, #2d7ff0 0%, #1f5fc4 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 34px 36px 30px;
+    box-shadow: 0 10px 30px rgba(45, 127, 240, .22);
+  }
+  header.cover h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: .5px; }
+  header.cover p { margin: 0; opacity: .92; font-size: 14px; }
+  header.cover .meta { margin-top: 18px; font-size: 13px; opacity: .85; }
+
+  nav.toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 22px 0 28px;
+  }
+  nav.toc h2 { margin: 0 0 10px; font-size: 15px; color: var(--sub); font-weight: 600; letter-spacing: 1px; }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc li { margin: 3px 0; font-size: 14px; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px 26px;
+    margin-bottom: 20px;
+  }
+  h2.title {
+    font-size: 20px;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2.title span.num {
+    display: inline-block;
+    min-width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-right: 10px;
+    vertical-align: 2px;
+  }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  h3:first-of-type { margin-top: 4px; }
+  h4 { font-size: 14.5px; margin: 16px 0 6px; color: var(--text); }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code, kbd {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    background: #eef3fb;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 13px;
+  }
+  kbd { box-shadow: 0 1px 0 var(--border); }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tbody tr:nth-child(even) { background: #fafcff; }
+
+  .tip, .warn, .ok {
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 14px;
+    border: 1px solid transparent;
+  }
+  .tip { background: var(--accent-soft); border-color: #cfe1ff; }
+  .warn { background: var(--warn-soft); border-color: #fbdca8; color: var(--warn); }
+  .ok { background: var(--ok-soft); border-color: #bfe9d5; color: var(--ok); }
+  .tip::before { content: "提示 · "; font-weight: 700; color: var(--accent); }
+  .warn::before { content: "注意 · "; font-weight: 700; }
+  .ok::before { content: "建议 · "; font-weight: 700; }
+
+  footer { text-align: center; color: var(--sub); font-size: 13px; margin-top: 26px; }
+
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .page { max-width: none; padding: 0; }
+    header.cover { box-shadow: none; border-radius: 0; padding: 18px 0; background: #fff; color: #000; border-bottom: 2px solid #000; }
+    header.cover .meta { color: #444; }
+    nav.toc, section { border: none; border-radius: 0; padding: 0 0 12px; margin-bottom: 14px; page-break-inside: auto; }
+    section { page-break-inside: auto; }
+    h2.title { page-break-after: avoid; border-bottom: 1px solid #999; }
+    h3, h4 { page-break-after: avoid; }
+    table, .tip, .warn, .ok { page-break-inside: avoid; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="cover">
+  <h1>MTR LCD 编辑器 · 使用说明书</h1>
+  <p>面向 Minecraft「MTR 3.0 + NTE」的 LCD 列车显示屏可视化编辑工具</p>
+  <div class="meta">适用版本：单文件版 MTR-LCD-Editor.exe　|　文档语言：简体中文　|　界面支持 9 种语言</div>
+</header>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">快速上手</a></li>
+    <li><a href="#s2">界面总览</a></li>
+    <li><a href="#s3">工程管理</a></li>
+    <li><a href="#s4">显示状态</a></li>
+    <li><a href="#s5">画面与播放顺序</a></li>
+    <li><a href="#s6">槽位与画布</a></li>
+    <li><a href="#s7">元素编辑</a></li>
+    <li><a href="#s8">属性卡详解</a></li>
+    <li><a href="#s9">母版与画布分区</a></li>
+    <li><a href="#s10">实时预览</a></li>
+    <li><a href="#s11">导出资源包</a></li>
+    <li><a href="#s12">主题、语言与配置</a></li>
+    <li><a href="#s13">快捷键速查</a></li>
+    <li><a href="#s14">常见问题</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2 class="title"><span class="num">1</span>快速上手</h2>
+  <p>本程序是把「设计 LCD 画面」变成可视化的操作：你在画布上摆放文本、图片、形状，把它们分配到不同的显示状态与槽位，然后在游戏里由导出的脚本实时刷新。最小可用流程只有五步：</p>
+  <ol>
+    <li><strong>新建工程</strong>：<code>文件 → 新建工程</code>，或 <code>文件 → 从模板新建</code> 选择一个现成车型模板。</li>
+    <li><strong>准备槽位</strong>：在左侧「显示屏槽位」里确认或新建槽位，并设置纹理宽高（通常与游戏里的屏幕像素尺寸一致）。</li>
+    <li><strong>搭画面</strong>：在左侧「画面」里新建画面，从工具栏添加文字、图片、形状，拖到合适位置。</li>
+    <li><strong>配状态</strong>：在左侧「显示状态」下拉框切换「起步时 / 运行时 / 接近站台时 / 到站开门时」等状态，每个状态单独设计画面。</li>
+    <li><strong>预览 → 导出</strong>：按 <kbd>F5</kbd> 实时预览，确认无误后 <code>文件 → 导出资源包</code> 生成 zip，放进整合包即可。</li>
+  </ol>
+  <div class="tip">程序为单文件免安装程序，工程保存为 <code>.lcdproj</code>（本质是 JSON 文本，可用编辑器查看）。</div>
+</section>
+
+<section id="s2">
+  <h2 class="title"><span class="num">2</span>界面总览</h2>
+  <h3>顶部：菜单栏 + 工具栏</h3>
+  <p>菜单栏与工具栏合并在一张圆角卡片里。左侧是菜单（文件、编辑、排列、视图、帮助），右侧是常用按钮：</p>
+  <table>
+    <thead><tr><th>区域</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>文件按钮</td><td>新建、打开、保存</td></tr>
+      <tr><td>元素按钮</td><td>文本、车站文本（横向/纵向/斜向）、图片、幻灯片、视频、闪灯图、换乘标签、形状（矩形/椭圆/三角形/多边形/菱形/星形/六边形/箭头/线条）</td></tr>
+      <tr><td>编辑按钮</td><td>复制元素、删除元素</td></tr>
+      <tr><td>模式按钮</td><td>母版（进入当前状态的母版编辑）</td></tr>
+      <tr><td>输出按钮</td><td>预览、导出资源包</td></tr>
+      <tr><td>外观按钮</td><td>主题（多套配色切换）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>左侧：状态 / 画面 / 槽位 / 图层</h3>
+  <ul>
+    <li><strong>显示状态</strong>：下拉选择当前编辑的状态；右侧「普通模式 / 公交模式」切换，以及「状态选项」按钮。</li>
+    <li><strong>画面</strong>：当前状态下的画面列表，标题会显示「自定义播放顺序」或「按时长依次播放」；右侧「循环显示」勾选框控制末画面是否回到第一画面。</li>
+    <li><strong>画面按钮</strong>：新建、复制、删除、上移、下移、复制到状态、播放顺序。</li>
+    <li><strong>显示屏槽位</strong>：一个工程可有多个屏幕槽位（例如端屏、侧窗、中部小屏）；支持新建/复制/删除槽位，下方「槽位图集」按纹理坐标显示各槽位布局，点击可直接切换。</li>
+    <li><strong>图层（上层在前）</strong>：当前画面内容的元素顺序，支持上移、下移、复制、删除。</li>
+  </ul>
+
+  <h3>中间：LCD 画布</h3>
+  <p>画布按纹理像素显示当前槽位。顶部工具条提供 <code>－ / ＋ / 适应 / 100%</code> 缩放控制，也可用 <kbd>Ctrl</kbd> + 滚轮缩放。画布右下角的把手可拖动修改纹理尺寸，四角/四边手柄用于调整选中元素的尺寸。</p>
+
+  <h3>右侧：属性卡</h3>
+  <p>显示当前选中元素（或槽位/分区）的属性，分为「形状选项」「文本选项」两个页签，具体字段随元素类型变化，详见 <a href="#s8">第 8 章</a>。</p>
+
+  <h3>底部：状态栏</h3>
+  <p>显示当前槽位、缩放比例、鼠标坐标、当前选中信息。</p>
+</section>
+
+<section id="s3">
+  <h2 class="title"><span class="num">3</span>工程管理</h2>
+
+  <h3>新建</h3>
+  <ul>
+    <li><strong>新建工程</strong>（<kbd>Ctrl</kbd>+<kbd>N</kbd>）：空白工程。</li>
+    <li><strong>从模板新建</strong>：内置 <code>clelcd 屏组</code>、<code>makilcd2 车内屏</code>、<code>tmz05lcd2 车门/通道/端屏组</code>、<code>tmz05mk2lcd 车门双屏</code>、<code>tmz06eastlcd 东延线车内屏</code> 五个模板，可直接在此基础上改。</li>
+  </ul>
+
+  <h3>打开与保存</h3>
+  <ul>
+    <li><strong>打开工程</strong>（<kbd>Ctrl</kbd>+<kbd>O</kbd>）：支持 <code>.lcdproj</code> 与 <code>.json</code>。</li>
+    <li><strong>保存</strong>（<kbd>Ctrl</kbd>+<kbd>S</kbd>）/ <strong>另存为</strong>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>）。</li>
+  </ul>
+
+  <h3>从外部导入</h3>
+  <table>
+    <thead><tr><th>功能</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>从 slots.json 导入（<kbd>Ctrl</kbd>+<kbd>I</kbd>）</td><td>读取已有整合包的 <code>slots.json</code>，把其中的槽位几何与纹理尺寸带入当前工程。</td></tr>
+      <tr><td>从 JS 脚本生成可编辑工程</td><td>解析已有的 <code>main.js</code>，尽可能还原为可编辑的画面与元素，便于接手他人的工程。</td></tr>
+      <tr><td>导入字体</td><td>导入 <code>.ttf</code> / <code>.otf</code>，导入后可在文本属性里选用；导出时可选择一并打包。</td></tr>
+      <tr><td>导入 JS 脚本</td><td>把外部脚本作为「原始脚本」挂到工程上，导出时可选择直接使用它而不生成新脚本。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>工程级设置</h3>
+  <h4>项目设置（<code>文件 → 项目设置</code>）</h4>
+  <ul>
+    <li><strong>工程名称</strong>：显示在标题栏，也用于导出时的列车名称默认值。</li>
+    <li><strong>资源命名空间</strong>：生成资源 ID 的前缀，例如 <code>mtrlcd:lcd/main.js</code>。</li>
+    <li><strong>纹理宽度 / 纹理高度</strong>：整个 LCD 图集的像素尺寸。</li>
+    <li><strong>示例车站顺序</strong>：按上行顺序用逗号分隔填写站名，<code>{stationIndex}</code> 等占位符据此计算；下行默认倒序。</li>
+    <li><strong>上下行不交换序号</strong>：勾选后上下行共用同一套序号。</li>
+  </ul>
+
+  <h4>自定义阈值（<code>文件 → 自定义阈值</code>）</h4>
+  <ul>
+    <li><strong>阈值与标签</strong>页：定义自定义值，字段为「名称 / 来源 / 标签键 / 匹配值 / 值」，来源可选固定值、当前站标签、当前线路标签等。元素文本中用 <code>{名称}</code> 引用。</li>
+    <li><strong>多语言文本</strong>页：维护车站名的多语言译文，供「只显示自定义语种」的站名显示使用。</li>
+  </ul>
+
+  <h4>脚本编辑（<code>文件 → 编辑 main.js 脚本</code>）</h4>
+  <p>可在内置编辑器中查看/修改最终导出的 <code>main.js</code>。填写后导出会优先使用自定义脚本，适合在生成代码基础上补写逻辑。</p>
+
+  <h3>撤销、重做与历史记录</h3>
+  <p>编辑菜单提供撤销（<kbd>Ctrl</kbd>+<kbd>Z</kbd>）与重做（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>），最多保留 100 步；连续输入会合并为一步，避免每次按键都产生历史记录。</p>
+  <p><strong>历史记录</strong>（<code>编辑 → 历史记录...</code>）会按时间顺序列出每一步编辑，内容包括「显示状态 · 画面」与提交时间，当前所在步骤以「●」标出。双击任意一条记录，或选中后点「回到此步」，即可直接回退到该步骤；其后的步骤仍会保留，可再用重做前进。若在中间步骤继续编辑，该步骤之后的记录会被丢弃，形成新的历史分支。</p>
+</section>
+
+<section id="s4">
+  <h2 class="title"><span class="num">4</span>显示状态</h2>
+  <p>导出的脚本会根据列车实际运行情况在多个状态间切换，每个状态是一整套独立的画面。内置状态：</p>
+  <table>
+    <thead><tr><th>状态</th><th>触发时机</th></tr></thead>
+    <tbody>
+      <tr><td>起步时</td><td>列车从站台发车、驶离站点时</td></tr>
+      <tr><td>运行时</td><td>区间正常行驶（最常用的主状态）</td></tr>
+      <tr><td>接近站台时</td><td>即将进站、开始减速</td></tr>
+      <tr><td>到站开门时</td><td>停稳并开门</td></tr>
+      <tr><td>起点站到站开门时</td><td>线路起点站的特殊开门表现</td></tr>
+      <tr><td>终点站接近站台时</td><td>终点站进站</td></tr>
+      <tr><td>运行至终点站时</td><td>终到后的显示</td></tr>
+      <tr><td>刹车时 / 左转时 / 右转时</td><td>公交车尾牌专用状态，仅在「公交模式」下出现</td></tr>
+    </tbody>
+  </table>
+
+  <h3>状态选项</h3>
+  <p>点击左上方「状态选项」可设置状态关系：</p>
+  <ul>
+    <li><strong>起步时 = 运行时</strong>：共用同一套画面。</li>
+    <li><strong>固定显示（以起步时为依据）</strong>：始终显示起步时画面，不随行驶切换。</li>
+    <li><strong>到站开门时 = 接近站台时</strong>：两者共用画面。</li>
+    <li><strong>激活起点站到站开门时 / 终点站接近站台时 / 运行至终点站时</strong>：按需开启这些附加状态，未开启时不会出现在状态列表与导出结果中。</li>
+  </ul>
+  <div class="tip">共用状态在状态下拉框中会标注「（共用）」，未开启的会标注「（未激活）」，避免误编辑。</div>
+
+  <h3>普通模式 / 公交模式</h3>
+  <p>左上角的模式按钮用于在「普通模式」与「公交模式」间切换。公交模式面向公交车尾牌：状态下拉框只保留「刹车时、左转时、右转时」三种车辆状态，普通模式下列车专用的状态则隐藏这三种。两种模式互斥，切换后状态列表与导出结果都会随之变化。</p>
+</section>
+
+<section id="s5">
+  <h2 class="title"><span class="num">5</span>画面与播放顺序</h2>
+
+  <h3>画面基础操作</h3>
+  <ul>
+    <li><strong>新建 / 复制 / 删除 / 上移 / 下移</strong>：左侧画面列表下方的一排按钮。</li>
+    <li><strong>复制到状态</strong>：把当前画面（含元素）复制到另一个显示状态。</li>
+    <li><strong>时长</strong>：选中画面后可在属性区设置显示时长（秒），导出的脚本按此时长切帧。</li>
+    <li><strong>循环显示</strong>：勾选后，最后一个画面播完回到第一个画面循环；取消则停在最后画面。</li>
+  </ul>
+
+  <h3>自定义播放顺序</h3>
+  <p>点击画面区的「播放顺序」按钮，可在<strong>不复制画面</strong>的前提下重排播放次序，例如：</p>
+  <p><code>1 →（2→3→4→5 循环 3 次）→ 2 → 3</code></p>
+  <table>
+    <thead><tr><th>操作</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>可用画面</td><td>左侧列出当前状态下全部画面，勾选后加入序列。</td></tr>
+      <tr><td>添加画面</td><td>把勾选的每个画面各追加为一段单次播放。</td></tr>
+      <tr><td>添加循环组</td><td>把勾选的画面合成一段，按「重复次数」循环播放。</td></tr>
+      <tr><td>上移 / 下移 / 删除</td><td>调整段顺序，删除整段或段内某个画面。</td></tr>
+      <tr><td>重复次数</td><td>选中循环组后可设为 1–99 次。</td></tr>
+      <tr><td>恢复默认顺序</td><td>清空自定义序列，回到按画面列表顺序播放。</td></tr>
+    </tbody>
+  </table>
+  <div class="tip">播放顺序只引用已有画面的 ID，画布内容不会被复制；删除画面时会自动清理所有序列中的引用。序列为空时与原行为完全一致。整体是否循环仍由序列中最后一个画面的「循环」设置决定。</div>
+</section>
+
+<section id="s6">
+  <h2 class="title"><span class="num">6</span>槽位与画布</h2>
+  <ul>
+    <li><strong>槽位</strong>是同一套纹理里的不同屏幕区域，例如端屏、侧窗、车门屏。切换槽位后，画布、图层、属性卡都会切换到该槽位的内容。</li>
+    <li><strong>新建槽位 / 复制槽位 / 删除槽位</strong>：复制槽位会连同几何、分区、以及所有状态下该槽位的元素一起复制，并重新生成必要 ID。</li>
+    <li><strong>槽位图集</strong>：按真实纹理坐标显示所有槽位，点击某个矩形即可切换槽位。</li>
+    <li><strong>纹理尺寸</strong>：在属性区修改槽位坐标与宽高；画布右下角把手可直接拖动修改纹理尺寸。</li>
+    <li><strong>缩放</strong>：<code>－ / ＋</code> 按钮、<code>适应</code>（自动铺满窗口）、<code>100%</code>；<kbd>Ctrl</kbd>+滚轮同样可缩放。</li>
+  </ul>
+
+  <h3>slots 自动设置</h3>
+  <p><code>文件 → slots 自动设置...</code> 按「适配位置计算工具」的规则，把模型坐标换算为槽位的 <code>pos</code> 数组，免去手写 JSON：</p>
+  <table>
+    <thead><tr><th>计算方式</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>四点手动</td><td>直接输入 P1～P4 的 X/Y/Z，顺序即最终 pos 顺序。</td></tr>
+      <tr><td>中心点与尺寸</td><td>输入中心 X/Y/Z 与宽、高，自动展开四个角点（头尾宽沿 X、两侧宽沿 Z，高均沿 Y）。</td></tr>
+      <tr><td>P1 与 P3</td><td>输入左上角 P1 与右下角 P3，自动补齐 P2、P4：头尾为 P2=(x1,y2,z2)、P4=(x2,y1,z1)；两侧为 P2=(x2,y2,z1)、P4=(x1,y1,z2)。</td></tr>
+      <tr><td>导入模型自动计算</td><td>选择 Minecraft 模型（Blockbench 的 <code>.json</code> 导出或 <code>.bbmodel</code> 工程），先校验是否符合导入要求，再自动识别屏幕平面并区分<strong>头尾</strong>（法线沿 ±Z）或<strong>两侧</strong>（法线沿 ±X）。提供两种算法：<em>jeffreyg1228 程序</em>以参考方块的 <code>from</code> / <code>to</code> 为对角顶点，补齐另外两点并绕元素原点旋转（坐标除以 16 后左侧向下、右侧向上取整到 1/1000 格）；<em>本程序法</em>合并同一平面上的全部 LCD 面后按中心与尺寸计算。校验通过后显示两套 pos 供对比，并可写回四点输入继续微调。</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>jeffreyg1228 程序的要求</strong>：参考方块的两组对角顶点必须具有相同的 Y 坐标（即屏幕上下两条边水平）。若对角顶点 Y 坐标不相等，界面会报错并停在“jeffreyg1228 程序无法计算”，可改用“本程序法”。</li>
+    <li><strong>模型校验</strong>：支持 <code>.json</code> 与 <code>.bbmodel</code>，需包含 <code>elements</code>；每个元素需有 <code>from</code>/<code>to</code>；至少要有一个竖直面（<code>north</code>/<code>south</code>/<code>east</code>/<code>west</code>）。纹理名或元素名含 <code>lcd</code>、<code>screen</code>、<code>display</code> 时优先作为屏幕面（<code>.bbmodel</code> 的纹理编号 / UUID 会自动解析）；屏幕尺寸需大于 0 且不超过 64 格，模型坐标需在 ±128 内。</li>
+    <li><strong>朝向</strong>：<code>头尾（XY 平面）</code> 用于车头、车尾、车内屏、速得器；<code>两侧（ZY 平面）</code> 用于车侧屏、风道屏。</li>
+    <li><strong>车头方向</strong>：默认 <code>Z+</code>；模型车头朝 −Z 时选 <code>Z-</code>，会交换对角点的 Z，使屏幕法线反向、贴图不再镜像。</li>
+    <li><strong>绕 X 轴旋转 180°</strong>：绕屏幕中心上下翻转四个角点，用于倒装的显示屏。</li>
+    <li>输入使用模型坐标（1/16 格），窗口下方实时显示除以 16 后保留 4 位小数的 pos。</li>
+    <li>选择「目标槽位」后点「应用到槽位」即可写入该槽位的 pos；随后可照常在属性卡中查看或微调。</li>
+  </ul>
+  <div class="warn">槽位坐标与纹理尺寸直接决定导出后屏幕上内容的位置，改动后请用预览与导出的 slots.json 复核。</div>
+</section>
+
+<section id="s7">
+  <h2 class="title"><span class="num">7</span>元素编辑</h2>
+
+  <h3>添加元素</h3>
+  <table>
+    <thead><tr><th>类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>文本</td><td>普通文本，支持 <code>{route}</code> 等占位符、滚动字幕、闪烁、竖排。</td></tr>
+      <tr><td>车站文本</td><td>自动根据线路站表生成的站名列表，分横向（中英双语）、纵向竖排、斜向（旋转 −30°）三种布局。</td></tr>
+      <tr><td>图片</td><td>单张图片，支持拉伸/适应/填充/平铺/居中/跨区，并可按车站状态切换组图。</td></tr>
+      <tr><td>幻灯片 / 视频</td><td>多选一组图片生成动效：幻灯片按序轮播，视频把多张序列图当作逐帧动画播放。</td></tr>
+      <tr><td>闪灯图</td><td>线路闪灯式指示，支持「图片」与「自绘」两种绘制方式。</td></tr>
+      <tr><td>换乘标签</td><td>在面板内自绘线路牌（线路色块 + 线路名），不依赖图片；按线路类型（<code>#linetype</code>）区分填充 / 描边 / 深底样式，可选经典、描边、深色、极简、胶囊五种预制样式。范围可选「单个车站」（读取当前站换乘线路）或「全部车站」（按车站顺序逐站排列的换乘标签域，没有换乘线路的车站留空）；全部车站时已驶过的车站标签会自动变淡，可调不透明度。</td></tr>
+      <tr><td>形状</td><td>矩形、椭圆、三角形、多边形、菱形、星形、六边形、箭头、线条，可设填充/边框/圆角/线宽。</td></tr>
+    </tbody>
+  </table>
+  <p>也可以直接把图片文件从资源管理器拖到画布上，自动生成图片元素。</p>
+
+  <h3>选择与多选</h3>
+  <ul>
+    <li>单击选中；<kbd>Shift</kbd>+单击追加或取消选择；在空白处拖动为框选（按住 <kbd>Shift</kbd> 为追加框选）。</li>
+    <li><kbd>Ctrl</kbd>+<kbd>A</kbd> 全选当前画面元素。</li>
+    <li>双击文本元素会自动定位到右侧文本属性，方便直接改文字。</li>
+  </ul>
+
+  <h3>移动、缩放与吸附</h3>
+  <ul>
+    <li>拖动元素本体移动；拖动四周手柄缩放；<kbd>Shift</kbd> 拖角手柄为等比例缩放。</li>
+    <li><strong>单击不会移动元素</strong>：指针需离开按下位置约 3 像素才进入拖动，避免点选时误移。</li>
+    <li><strong>对齐吸附</strong>：元素左/中/右、上/中/下靠近其他元素的边线、中线，或画布边线、中线时自动对齐。</li>
+    <li><strong>间距吸附</strong>：夹在两个元素之间时自动等分间距；靠近「相邻元素边缘 + 画布上已有间距」时自动复制该间距。</li>
+    <li><strong>网格吸附</strong>：位置非常接近 8 像素网格时才吸附，不会一拖动就跳格。</li>
+    <li>按住 <kbd>Alt</kbd> 拖动可临时关闭以上全部吸附，做精细微调。</li>
+    <li>方向键微调 1 像素，<kbd>Shift</kbd>+方向键微调 10 像素。</li>
+  </ul>
+
+  <h3>层级、复制与组合</h3>
+  <ul>
+    <li>上移一层 <kbd>Ctrl</kbd>+<kbd>↑</kbd>，下移一层 <kbd>Ctrl</kbd>+<kbd>↓</kbd>；左侧「图层」列表也可直接查看顺序（上层在前）。</li>
+    <li>复制 <kbd>Ctrl</kbd>+<kbd>C</kbd> / 粘贴 <kbd>Ctrl</kbd>+<kbd>V</kbd>，复制元素 <kbd>Ctrl</kbd>+<kbd>D</kbd>，删除 <kbd>Delete</kbd>。</li>
+    <li><strong>复制到其他画面</strong>：编辑菜单命令，可把选中元素一次性复制到指定画面。</li>
+    <li><strong>组合</strong> <kbd>Ctrl</kbd>+<kbd>G</kbd> / <strong>取消组合</strong> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>：组合后整体选择、整体移动。</li>
+  </ul>
+
+  <h3>排列菜单</h3>
+  <ul>
+    <li><strong>对齐</strong>：左对齐、水平居中、右对齐、上对齐、垂直居中、下对齐（相对多选区域）。</li>
+    <li><strong>分布</strong>：水平等距、垂直等距。</li>
+  </ul>
+
+  <h3>运动轨迹</h3>
+  <p>为元素添加运动轨迹点后，元素会沿轨迹移动。进入轨迹编辑模式后：空白处单击追加轨迹点并可直接拖动，拖动锚点调整位置，右键删除锚点，<kbd>Esc</kbd> 退出轨迹编辑。</p>
+</section>
+
+<section id="s8">
+  <h2 class="title"><span class="num">8</span>属性卡详解</h2>
+  <p>右侧属性卡顶部为「形状选项 / 文本选项」两个页签，字段随元素类型自动变化。以下为常用分组。</p>
+
+  <h3>基本与位置尺寸</h3>
+  <ul>
+    <li>名称、类型（只读）、X / Y / 宽度 / 高度、旋转角度、是否显示。</li>
+    <li>线条与箭头类元素的宽高表示 ΔX / ΔY。</li>
+  </ul>
+
+  <h3>文本选项</h3>
+  <table>
+    <thead><tr><th>分组</th><th>字段</th></tr></thead>
+    <tbody>
+      <tr><td>文本</td><td>内容（占位符：<code>{route}</code> <code>{destination}</code> <code>{nextStation}</code> <code>{currentStation}</code> <code>{stationUp}</code> <code>{stationDown}</code> <code>{stationIndex}</code> <code>{direction}</code> <code>{platform}</code> <code>{time}</code> <code>{clock}</code> <code>{date}</code> <code>{speed}</code> <code>{door}</code> <code>{temperature}</code> <code>{interchange}</code> 及对应英文占位符；换行即多行显示，可做中英双行）、字体、字号、粗体、斜体、颜色、水平/垂直对齐</td></tr>
+      <tr><td>方向配色</td><td>按上下行变色，分别设置上行颜色、下行颜色</td></tr>
+      <tr><td>滚动字幕</td><td>滚动开关、速度、方式（连续 / 交替 / 带间隔的连续 / 带间歇的交替）、间隔、间隔空格数、起止内缩、前后停顿、未超出时固定显示及停留时间</td></tr>
+      <tr><td>其他</td><td>闪烁、竖排文字</td></tr>
+      <tr><td>车站显示（车站文本）</td><td>车站方向、上下行双行、方向颜色、显示全部车站、车站间距、车站分段（全部 / 前半 / 后半 / 前·中·后 1/3 / 自定义 1/n）、站名语言（中文/英文/自定义/中英文）、自定义语种代码、已过站/当前站/下一站/未来站颜色</td></tr>
+    </tbody>
+  </table>
+  <p>尚未填充的数据会以「（示例数据为空）」提示，便于检查占位符是否写错。</p>
+
+  <h3>形状选项</h3>
+  <ul>
+    <li><strong>矩形</strong>：填充、边框颜色、边框宽度、圆角。</li>
+    <li><strong>线条</strong>：线条颜色、线宽。</li>
+    <li><strong>箭头</strong>：颜色、线宽、箭头大小。</li>
+    <li><strong>多边形 / 三角形 / 菱形 / 星形 / 六边形</strong>：填充、边框、边框宽度（多边形可设边数）。</li>
+    <li><strong>图片</strong>：路径、选择图片、缩放方式；「图片轮播」可维护多张图片并按目标站序号切换；「已过站 / 当前站 / 下一站 / 未来站」组图可按车站状态换图。</li>
+    <li><strong>闪灯图</strong>：绘制方式（图片 / 自绘）、运行组图片、「自绘」会打开闪灯图绘制窗口；「显示全部车站」时可选择车站分段（全部 / 前半 / 后半 / 前·中·后 1/3 / 自定义 1/n）。</li>
+    <li><strong>换乘标签</strong>：显示范围（单个车站 / 全部车站）、预制样式（经典 / 描边 / 深色 / 极简 / 胶囊）、排列方向（横向 / 纵向）、已驶过不透明度、换乘类型过滤；「全部车站」时同样支持车站分段。线路写成 <code>1号线|Line 1||#linetype:metro||#color:#1E88E5</code>，多条用 <code>/</code> 分隔；全部车站时每站的换乘线路写在车站条目的 <code>#interchange:</code> 标签里（放在条目最后），例如 <code>人民广场|#interchange:1号线|Line 1||#linetype:metro</code>。</li>
+  </ul>
+
+  <h3>画布分区（元素侧）</h3>
+  <ul>
+    <li><strong>所属分区</strong>：把元素归到某个分区。</li>
+    <li><strong>分区帧序号</strong>：同一分区内按帧号分组，分区用自己的时钟逐帧切换。</li>
+    <li>不选分区时，元素始终显示在整个画布上。</li>
+  </ul>
+
+  <h3>自定义字符</h3>
+  <p><code>编辑 → 自定义字符</code> 可把图片或矢量图形登记为自定义字形，在文本中用分隔符占位引用，用于官方字体缺失的图标（如线路标志、运营标识）。</p>
+</section>
+
+<section id="s9">
+  <h2 class="title"><span class="num">9</span>母版与画布分区</h2>
+
+  <h3>母版</h3>
+  <p>点击工具栏「母版」进入母版编辑：母版元素属于整个<strong>显示状态</strong>，会绘制在该状态所有画面元素的下方，适合做固定的边框、底图、常驻标识。</p>
+  <ul>
+    <li>母版按画布槽位区分，每个状态每个槽位各有一套。</li>
+    <li>归属某个分区的母版元素，会画在该分区的每一帧里。</li>
+  </ul>
+
+  <h3>画布分区（异步显示）</h3>
+  <p>同一个槽位可以切成多个分区，各分区拥有独立时钟与帧序列，从而在一个画布上异步播放不同内容（例如左侧线路图滚动、右侧到站信息切换）。</p>
+  <ul>
+    <li>在属性卡的「画布分区（异步显示）」中<strong>添加分区</strong>，设置名称、X、Y、宽、高、是否循环播放。</li>
+    <li>分区可单独<strong>固定显示某个状态</strong>；分区外侧仍跟随全局状态。</li>
+    <li>给元素设置「所属分区」与「分区帧序号」即可参与该分区的逐帧播放。</li>
+    <li>分区范围外的内容在预览与导出时会被裁掉。</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2 class="title"><span class="num">10</span>实时预览</h2>
+  <p>按 <kbd>F5</kbd> 或点击工具栏「预览」打开预览窗口，它按导出脚本相同的规则播放，所见即所得。</p>
+  <ul>
+    <li><strong>槽位</strong>：选择要预览的屏幕。</li>
+    <li><strong>状态</strong>：切换显示状态；共用/未激活状态会标注出来。</li>
+    <li><strong>方向</strong>：切换上行/下行，检查车站文本与方向配色。</li>
+    <li><strong>暂停 / 重置动画</strong>：暂停时停止重绘以节省 CPU；重置动画回到 0 秒。</li>
+    <li><strong>示例行车数据</strong>：右侧可临时修改线路名、终点站、下一站、当前站、站台、时间、速度、车门状态、左右开门，用于查看占位符效果。这些数据只影响编辑与预览。</li>
+  </ul>
+  <div class="tip">起步时画面若全部设置了时长，预览会在播完后自动切到运行时画面，正好模拟真实发车过程。</div>
+</section>
+
+<section id="s11">
+  <h2 class="title"><span class="num">11</span>导出资源包</h2>
+  <p><code>文件 → 导出资源包</code>（<kbd>Ctrl</kbd>+<kbd>E</kbd>）生成一个可直接放入整合包的 zip。</p>
+
+  <h3>导出内容</h3>
+  <table>
+    <thead><tr><th>模式</th><th>输出</th></tr></thead>
+    <tbody>
+      <tr><td>完整资源包（含列车注册）</td><td>pack.mcmeta + main.js + slots.json + 图片/字体，并生成 mtr_custom_resources.json 注册列车（base_type 等字段在此模式下生效）。</td></tr>
+      <tr><td>仅 LCD（不注册列车）</td><td>只导出 LCD 资源：列车 ID、列车名称、base_type 与列车注册相关选项会隐藏；可勾选「写入 pack.mcmeta」决定是否同时生成资源包清单。取消勾选时只输出 main.js、slots.json 与图片/字体，便于合并进已有资源包。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>基础字段</h3>
+  <table>
+    <thead><tr><th>字段</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>命名空间</td><td>资源 ID 前缀，例如 <code>mtrlcd</code> 生成 <code>mtrlcd:lcd/main.js</code>。</td></tr>
+      <tr><td>导出结构</td><td>勾选「写入 assets/mtr/&lt;资源文件夹&gt;（资源 ID 使用 mtr:）」时会改用 <code>mtr:</code> 命名空间与自定义资源文件夹。</td></tr>
+      <tr><td>资源文件夹</td><td>仅在上面的结构下生效，决定脚本所在目录名。</td></tr>
+      <tr><td>列车 ID / 列车名称</td><td>写入 <code>mtr_custom_resources.json</code> 的标识与显示名。</td></tr>
+      <tr><td>base_type</td><td>决定列车外观是否完全由脚本渲染；若要在现有车型上叠加 LCD，请清空此项并自行补充车型参数。</td></tr>
+      <tr><td>pack_format</td><td>资源包格式版本号（默认 15，按目标游戏版本调整）。</td></tr>
+      <tr><td>输出文件</td><td>zip 保存路径，可「浏览」选择。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>导出选项</h3>
+  <ul>
+    <li><strong>生成示例 mtr_custom_resources.json</strong>：写入 <code>assets/mtr/</code>，方便直接注册列车（仅「完整资源包」模式可用）。</li>
+    <li><strong>将引用的图片复制到资源包中</strong>：图片统一放到 <code>assets/mtr/lcdimages/</code>，脚本以 <code>mtr:lcdimages/…</code> 引用。</li>
+    <li><strong>将选用的字体一起导出</strong>：把 <code>.ttf</code> / <code>.otf</code> 一并打包。</li>
+    <li><strong>使用导入的原始脚本</strong>：仅当工程中导入过外部脚本时出现，勾选后忽略编辑器画面，直接输出该脚本。</li>
+  </ul>
+
+  <h3>包内结构（示例）</h3>
+  <pre style="background:#eef3fb;border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto;font-size:13px;line-height:1.6;">pack.mcmeta
+assets/
+  &lt;命名空间&gt;/lcd/
+    slots.json          # 槽位与纹理几何
+    main.js             # 由编辑器生成的渲染脚本
+  mtr/
+    lcdimages/          # 引用的图片
+    mtr_custom_resources.json   # 可选</pre>
+  <div class="ok">导出完成后窗口会提示输出路径，可点「打开所在文件夹」直接取出 zip。</div>
+</section>
+
+<section id="s12">
+  <h2 class="title"><span class="num">12</span>主题、语言与配置</h2>
+  <ul>
+    <li><strong>主题</strong>：工具栏「主题」按钮或 <code>视图 → 主题</code>，多套配色即时切换，界面会按新配色重建并保留当前状态、画面、槽位与选中元素。</li>
+    <li><strong>语言</strong>：<code>视图 → 语言</code>，支持简体中文、繁體中文、English、日本語、한국어、ไทย、Русский、Deutsch、Français。</li>
+    <li>主题与语言保存在 <code>%APPDATA%\MtrLcdEditor\settings.json</code>，下次启动自动恢复。</li>
+  </ul>
+</section>
+
+<section id="s13">
+  <h2 class="title"><span class="num">13</span>快捷键速查</h2>
+  <table>
+    <thead><tr><th>快捷键</th><th>功能</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>新建 / 打开 / 保存工程</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>另存为</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>从 slots.json 导入</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>导出资源包</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>撤销 / 重做</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>复制 / 粘贴元素</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>复制元素</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>↑</kbd> / <kbd>Ctrl</kbd>+<kbd>↓</kbd></td><td>上移一层 / 下移一层</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td>组合 / 取消组合</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>全选当前画面元素</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>删除选中元素</td></tr>
+      <tr><td>方向键 / <kbd>Shift</kbd>+方向键</td><td>微调 1 像素 / 10 像素</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+滚轮</td><td>缩放画布</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>放大 / 缩小 / 适应窗口</td></tr>
+      <tr><td><kbd>F5</kbd></td><td>打开实时预览</td></tr>
+      <tr><td><kbd>Alt</kbd> + 拖动</td><td>临时关闭吸附，自由移动</td></tr>
+      <tr><td><kbd>Shift</kbd> + 拖角手柄</td><td>等比例缩放</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>退出运动轨迹编辑</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s14">
+  <h2 class="title"><span class="num">14</span>常见问题</h2>
+
+  <h4>导出的屏幕内容是空白/错位？</h4>
+  <ul>
+    <li>确认槽位纹理坐标与尺寸和游戏内的屏幕一致；可在左侧「槽位图集」对照。</li>
+    <li>确认当前查看的显示状态确实有画面，且未被状态选项设为「共用 / 未激活」。</li>
+    <li>图片元素若引用了绝对路径，导出时请勾选「将引用的图片复制到资源包中」。</li>
+  </ul>
+
+  <h4>文本里的占位符不显示数据？</h4>
+  <ul>
+    <li>检查占位符拼写，右侧属性卡会提示「（示例数据为空）」。</li>
+    <li>自定义值需先在 <code>文件 → 自定义阈值</code> 中定义名称，再以 <code>{名称}</code> 引用。</li>
+  </ul>
+
+  <h4>拖动元素总是贴到别的位置？</h4>
+  <ul>
+    <li>这是对齐/间距/网格吸附在工作；按住 <kbd>Alt</kbd> 拖动可临时关闭。</li>
+    <li>单击不会移动元素，必须真正拖动（超过约 3 像素）才会开始移动。</li>
+  </ul>
+
+  <h4>画面上两个区域的内容节奏不一致？</h4>
+  <ul>
+    <li>这是「画布分区」的异步播放特性：每个分区有独立时钟。若不希望异步，请不要把元素归入分区。</li>
+  </ul>
+
+  <h4>想让部分画面重复播放多次？</h4>
+  <ul>
+    <li>用画面区的「播放顺序」：勾选画面 → 「添加循环组」→ 设置重复次数，无需复制画面。</li>
+  </ul>
+
+  <h4>字体在游戏里不生效？</h4>
+  <ul>
+    <li>用 <code>文件 → 导入字体</code> 导入 <code>.ttf/.otf</code>，并在导出时勾选「将选用的字体一起导出」。</li>
+    <li>官方字体缺失的图标可用 <code>编辑 → 自定义字符</code> 自行补充。</li>
+  </ul>
+</section>
+
+<footer>MTR LCD 编辑器 · 使用说明书　|　本文档随程序一同维护，界面文字以实际版本为准。</footer>
+</div>
+</body>
+</html>
