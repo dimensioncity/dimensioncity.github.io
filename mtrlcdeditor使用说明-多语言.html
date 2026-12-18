@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTR LCD Editor · User Guide</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+    --accent:#0f6cbd; --border:#e5e7eb; --code:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f1216; --card:#171b21; --text:#e6e9ef; --muted:#9aa4b2;
+           --accent:#4cc2ff; --border:#2a2f38; --code:#1e242c; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:"Segoe UI","Noto Sans SC","Microsoft YaHei UI",system-ui,sans-serif;
+       line-height:1.7;font-size:15px}
+  header{position:sticky;top:0;z-index:10;background:var(--card);
+         border-bottom:1px solid var(--border);padding:12px 24px;
+         display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0;flex:1;min-width:200px}
+  select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+         background:var(--bg);color:var(--text);cursor:pointer}
+  main{max-width:900px;margin:0 auto;padding:24px}
+  .lang{display:none}
+  .lang.active{display:block}
+  h2{font-size:22px;margin:8px 0 12px}
+  h3{font-size:16px;margin:22px 0 6px;color:var(--accent)}
+  p{margin:6px 0}
+  ul{margin:6px 0 0 0;padding-left:22px}
+  li{margin:3px 0}
+  code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:13px;
+       font-family:"Cascadia Code",Consolas,monospace}
+  .lead{color:var(--muted);margin-bottom:10px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+        padding:18px 22px;margin-bottom:16px}
+  .badge{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--border);
+         border-radius:999px;padding:1px 10px;margin-left:8px;vertical-align:middle}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:16px}
+  a.doc-switch{padding:6px 12px;border:1px solid var(--border);border-radius:8px;
+                background:var(--bg);color:var(--text);text-decoration:none;
+                font-size:14px;white-space:nowrap}
+  a.doc-switch:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="docTitle">MTR LCD Editor · User Guide</h1>
+  <select id="langSelect" aria-label="Language">
+    <option value="cn">简体中文</option>
+    <option value="tc">繁體中文</option>
+    <option value="en">English</option>
+    <option value="jp">日本語</option>
+    <option value="kr">한국어</option>
+    <option value="th">ไทย</option>
+    <option value="ru">Русский</option>
+    <option value="de">Deutsch</option>
+    <option value="fr">Français</option>
+  </select>
+  <a class="doc-switch" href="mtrlcdeditor使用说明.html">简体中文完整版</a>
+</header>
+
+<main>
+<!-- ================= 简体中文（完整） ================= -->
+<section class="lang active" data-lang="cn">
+  <div class="card">
+    <h2>MTR LCD 编辑器 · 使用说明 <span class="badge">完整版</span></h2>
+    <p class="lead">涵盖工程、状态、槽位、元素、属性、渐变、动画、预览与导出的完整功能。</p>
+  </div>
+
+  <h3>1. 快速上手</h3>
+  <ul>
+    <li>打开软件，选择「新建工程」「从模板新建」，或「打开工程 / 从 slots.json 导入 / 从 JS 脚本生成可编辑工程」。</li>
+    <li>在左侧新建画面，用工具栏添加文本、车站文本、图片、幻灯片、闪灯图、换乘标签、形状等元素。</li>
+    <li>在右侧属性卡调整位置、尺寸、颜色、字体、动画与条件。</li>
+    <li>用「实时预览」核对各显示状态，然后「导出资源包」。</li>
+  </ul>
+
+  <h3>2. 工程管理</h3>
+  <ul>
+    <li>新建 / 打开 / 保存 / 另存为；「项目设置」可配置纹理尺寸、示例车站与线路、语种等。</li>
+    <li>撤销 / 重做与历史记录面板；支持导入字体、图片与 JS 脚本。</li>
+    <li>快捷键：Ctrl+Z 撤销、Ctrl+Y 重做。</li>
+  </ul>
+
+  <h3>3. 界面总览</h3>
+  <ul>
+    <li>顶部：菜单栏与工具栏（元素、对齐、排列、母版等）。</li>
+    <li>左侧：显示状态 / 画面 / 槽位 / 图层。</li>
+    <li>中间：LCD 画布，支持缩放、拖拽、吸附与多选。</li>
+    <li>右侧：属性卡（形状选项 / 文本选项 / 动画效果）；底部：状态栏。</li>
+  </ul>
+
+  <h3>4. 显示状态与画面</h3>
+  <ul>
+    <li>显示状态如起步、运行、接近、到站等，各自拥有独立画面与帧序列。</li>
+    <li>可为每个状态设置画面播放顺序与时长；支持普通模式 / 公交模式。</li>
+    <li>画面可复制、删除、调整顺序并循环播放。</li>
+  </ul>
+
+  <h3>5. 槽位与画布</h3>
+  <ul>
+    <li>槽位决定纹理区域与 pos / offsets，可用「slots 自动设置」自动计算或手动调整。</li>
+    <li>画布支持缩放、平移、吸附对齐；可显示网格与安全区。</li>
+    <li>画布分区：同一槽位内多块区域可各自使用独立时钟异步播放，并可指定固定状态。</li>
+  </ul>
+
+  <h3>6. 元素编辑</h3>
+  <ul>
+    <li>添加：文本、车站文本（横向/纵向/斜向）、图片、幻灯片、视频、闪灯图、换乘标签、形状与预制形状库。</li>
+    <li>选择与多选：框选、Shift 加选；多选同类元素可批量修改属性。</li>
+    <li>移动、缩放、旋转与吸附；Shift 拖拽可对称缩放。</li>
+    <li>层级（上移/下移/置顶/置底）、复制、组合与排列菜单；运动轨迹可在画布上编辑。</li>
+  </ul>
+
+  <h3>7. 属性卡详解</h3>
+  <ul>
+    <li><strong>基本</strong>：名称、位置与尺寸、不透明度、旋转角度、显示开关。</li>
+    <li><strong>文本</strong>：内容与占位符（<code>{route}</code> <code>{destination}</code> <code>{nextStation}</code> <code>{currentStation}</code> <code>{stationUp}</code> <code>{stationDown}</code> <code>{stationIndex}</code> <code>{direction}</code> <code>{platform}</code> <code>{time}</code> <code>{speed}</code> <code>{door}</code> <code>{temperature}</code> <code>{interchange}</code> 等）、字体与非CJK字体、字号、横纵缩放、文字超出画幅（横向压缩/纵向压缩/字号变小/不处理）、粗体斜体下划线、颜色与对齐。</li>
+    <li><strong>滚动字幕</strong>：速度、方式（连续 / 交替 / 带间隔连续 / 带间歇交替 / 首字到尾字 / 轮流固定播放）、间隔、起止内缩、前后停顿、未超出时固定显示。</li>
+    <li><strong>车站文本</strong>：车站方向、上下行双行、显示全部车站、只显示即将到达、车站分段（含奇数站 / 偶数站）、站名语言、已过站/当前站/下一站/未来站颜色。</li>
+    <li><strong>形状</strong>：填充、边框、圆角、线宽；预制形状库可切换具体图形。</li>
+    <li><strong>颜色渐变</strong>：文字 / 填充 / 描边 / 线条，样式（线性 / 径向 / 角度 / 对称 / 菱形）、多色标（增删、位置、颜色）、角度、反向、缩放、不透明度。</li>
+    <li><strong>动画</strong>：进场、退出、强调与动作路径（预设或自定义轨迹点），以及时长、延迟、强调颜色。</li>
+    <li><strong>效果</strong>：混合模式、阴影、映像、发光、柔化边缘，均同时作用于预览与导出。</li>
+    <li><strong>条件</strong>：触发方式（车门、行车方向、第 n 站、时间、速度、温度、自定义值、显示状态等）与动作（显示/隐藏、变速、变色、更改大小、运动轨迹），支持附加条件。</li>
+  </ul>
+
+  <h3>8. 母版与分区</h3>
+  <ul>
+    <li>母版元素绘制在画面元素下方，可归属某分区以在该分区的每一帧显示。</li>
+    <li>分区使用独立时钟与帧序列，实现同一槽位内的异步显示。</li>
+  </ul>
+
+  <h3>9. 实时预览</h3>
+  <ul>
+    <li>按所选显示状态与时间播放画面，便于核对动画、滚动与条件效果。</li>
+  </ul>
+
+  <h3>10. 导出资源包</h3>
+  <ul>
+    <li>生成完整资源包或仅 LCD 资源；可选择是否包含图片与字体。</li>
+    <li>支持 MTR 资源目录布局与命名空间；导出脚本与编辑器使用同一渲染规则。</li>
+  </ul>
+
+  <h3>11. 查找替换</h3>
+  <ul>
+    <li>Ctrl+H 打开查找替换，范围可选单个分区、整个画布、当前状态或全局，并可指定部分；替换会同时修改元素文本。</li>
+  </ul>
+
+  <h3>12. 多语言与帮助</h3>
+  <ul>
+    <li>界面支持 9 种语言，可在「视图 → 语言」切换。</li>
+    <li>F1 打开完整使用说明；帮助菜单可打开本多语言说明。</li>
+  </ul>
+</section>
+
+<!-- ================= 繁體中文（完整） ================= -->
+<section class="lang" data-lang="tc">
+  <div class="card">
+    <h2>MTR LCD 編輯器 · 使用說明 <span class="badge">完整版</span></h2>
+    <p class="lead">涵蓋專案、狀態、槽位、元素、屬性、漸變、動畫、預覽與匯出的完整功能。</p>
+  </div>
+
+  <h3>1. 快速上手</h3>
+  <ul>
+    <li>開啟軟體，選擇「新增專案」「從範本新增」，或「開啟專案 / 從 slots.json 匯入 / 從 JS 腳本產生可編輯專案」。</li>
+    <li>在左側新增畫面，用工具列加入文字、車站文字、圖片、投影片、閃燈圖、轉乘標籤、形狀等元素。</li>
+    <li>在右側屬性卡調整位置、尺寸、顏色、字型、動畫與條件。</li>
+    <li>用「即時預覽」確認各顯示狀態，再「匯出資源包」。</li>
+  </ul>
+
+  <h3>2. 專案管理</h3>
+  <ul>
+    <li>新增 / 開啟 / 儲存 / 另存新檔；「專案設定」可設定紋理尺寸、範例車站與路線、語言等。</li>
+    <li>復原 / 重做與歷史記錄面板；支援匯入字型、圖片與 JS 腳本。</li>
+    <li>快速鍵：Ctrl+Z 復原、Ctrl+Y 重做。</li>
+  </ul>
+
+  <h3>3. 介面總覽</h3>
+  <ul>
+    <li>頂部：功能表與工具列（元素、對齊、排列、母版等）。</li>
+    <li>左側：顯示狀態 / 畫面 / 槽位 / 圖層。</li>
+    <li>中間：LCD 畫布，支援縮放、拖曳、吸附與多選。</li>
+    <li>右側：屬性卡（形狀選項 / 文字選項 / 動畫效果）；底部：狀態列。</li>
+  </ul>
+
+  <h3>4. 顯示狀態與畫面</h3>
+  <ul>
+    <li>顯示狀態如起步、運行、接近、到站等，各自擁有獨立畫面與影格序列。</li>
+    <li>可為每個狀態設定畫面播放順序與時長；支援一般模式 / 公車模式。</li>
+    <li>畫面可複製、刪除、調整順序並循環播放。</li>
+  </ul>
+
+  <h3>5. 槽位與畫布</h3>
+  <ul>
+    <li>槽位決定紋理區域與 pos / offsets，可用「slots 自動設定」自動計算或手動調整。</li>
+    <li>畫布支援縮放、平移、吸附對齊；可顯示格線與安全區。</li>
+    <li>畫布分區：同一槽位內多塊區域可各自使用獨立時鐘非同步播放，並可指定固定狀態。</li>
+  </ul>
+
+  <h3>6. 元素編輯</h3>
+  <ul>
+    <li>新增：文字、車站文字（橫向/縱向/斜向）、圖片、投影片、影片、閃燈圖、轉乘標籤、形狀與預製形狀庫。</li>
+    <li>選擇與多選：框選、Shift 加選；多選同類元素可批次修改屬性。</li>
+    <li>移動、縮放、旋轉與吸附；Shift 拖曳可對稱縮放。</li>
+    <li>圖層順序（上移/下移/最上層/最下層）、複製、群組與排列功能表；運動軌跡可在畫布上編輯。</li>
+  </ul>
+
+  <h3>7. 屬性卡詳解</h3>
+  <ul>
+    <li><strong>基本</strong>：名稱、位置與尺寸、不透明度、旋轉角度、顯示開關。</li>
+    <li><strong>文字</strong>：內容與預留位置（<code>{route}</code> <code>{destination}</code> <code>{nextStation}</code> <code>{currentStation}</code> <code>{stationUp}</code> <code>{stationDown}</code> <code>{stationIndex}</code> <code>{direction}</code> <code>{platform}</code> <code>{time}</code> <code>{speed}</code> <code>{door}</code> <code>{temperature}</code> <code>{interchange}</code> 等）、字型與非CJK字型、字級、橫向縱向縮放、文字超出畫幅（橫向壓縮/縱向壓縮/字級變小/不處理）、粗體斜體底線、顏色與對齊。</li>
+    <li><strong>滾動字幕</strong>：速度、方式（連續 / 交替 / 帶間隔連續 / 帶間歇交替 / 首字到尾字 / 輪流固定播放）、間隔、起訖內縮、前後停頓、未超出時固定顯示。</li>
+    <li><strong>車站文字</strong>：車站方向、上下行雙行、顯示全部車站、只顯示即將到達、車站分段（含奇數站 / 偶數站）、站名語言、已過站/目前站/下一站/未來站顏色。</li>
+    <li><strong>形狀</strong>：填充、邊框、圓角、線寬；預製形狀庫可切換具體圖形。</li>
+    <li><strong>顏色漸變</strong>：文字 / 填充 / 描邊 / 線條，樣式（線性 / 徑向 / 角度 / 對稱 / 菱形）、多色標（增刪、位置、顏色）、角度、反向、縮放、不透明度。</li>
+    <li><strong>動畫</strong>：進場、退出、強調與動作路徑（預設或自訂軌跡點），以及時長、延遲、強調顏色。</li>
+    <li><strong>效果</strong>：混合模式、陰影、映像、發光、柔化邊緣，均同時作用於預覽與匯出。</li>
+    <li><strong>條件</strong>：觸發方式（車門、行車方向、第 n 站、時間、速度、溫度、自訂值、顯示狀態等）與動作（顯示/隱藏、變速、變色、變更大小、運動軌跡），支援附加條件。</li>
+  </ul>
+
+  <h3>8. 母版與分區</h3>
+  <ul>
+    <li>母版元素繪製在畫面元素下方，可歸屬某分區以在該分區的每一幀顯示。</li>
+    <li>分區使用獨立時鐘與影格序列，實現同一槽位內的非同步顯示。</li>
+  </ul>
+
+  <h3>9. 即時預覽</h3>
+  <ul>
+    <li>依所選顯示狀態與時間播放畫面，便於確認動畫、滾動與條件效果。</li>
+  </ul>
+
+  <h3>10. 匯出資源包</h3>
+  <ul>
+    <li>產生完整資源包或僅 LCD 資源；可選擇是否包含圖片與字型。</li>
+    <li>支援 MTR 資源目錄配置與命名空間；匯出腳本與編輯器使用同一繪製規則。</li>
+  </ul>
+
+  <h3>11. 尋找取代</h3>
+  <ul>
+    <li>Ctrl+H 開啟尋找取代，範圍可選單一分區、整個畫布、目前狀態或全域，並可指定部分；取代會同時修改元素文字。</li>
+  </ul>
+
+  <h3>12. 多語言與說明</h3>
+  <ul>
+    <li>介面支援 9 種語言，可在「檢視 → 語言」切換。</li>
+    <li>F1 開啟完整使用說明；說明功能表可開啟本多語言說明。</li>
+  </ul>
+</section>
+
+<!-- ================= English (Full) ================= -->
+<section class="lang" data-lang="en">
+  <div class="card">
+    <h2>MTR LCD Editor · User Guide <span class="badge">Full</span></h2>
+    <p class="lead">Covers projects, states, slots, elements, properties, gradients, animation, preview and export.</p>
+  </div>
+
+  <h3>1. Quick start</h3>
+  <ul>
+    <li>Open the app and choose “New Project”, “New from Template”, or “Open / Import from slots.json / Create editable project from JS”.</li>
+    <li>Create a screen on the left and add text, station text, images, slideshows, flash boards, interchange labels or shapes from the toolbar.</li>
+    <li>Adjust position, size, color, font, animation and conditions in the inspector on the right.</li>
+    <li>Verify each state with “Live Preview”, then “Export Resource Pack”.</li>
+  </ul>
+
+  <h3>2. Project management</h3>
+  <ul>
+    <li>New / Open / Save / Save As; “Project Settings” configures texture size, sample stations and routes, languages and more.</li>
+    <li>Undo / redo and the history panel; import fonts, images and JS scripts.</li>
+    <li>Shortcuts: Ctrl+Z undo, Ctrl+Y redo.</li>
+  </ul>
+
+  <h3>3. Interface overview</h3>
+  <ul>
+    <li>Top: menu bar and toolbar (elements, alignment, arrange, master).</li>
+    <li>Left: display states / screens / slots / layers.</li>
+    <li>Center: LCD canvas with zoom, drag, snapping and multi-select.</li>
+    <li>Right: inspector (Shape / Text / Animation); bottom: status bar.</li>
+  </ul>
+
+  <h3>4. States and screens</h3>
+  <ul>
+    <li>Display states such as departure, running, approaching and arrived each have their own screens and frame sequence.</li>
+    <li>Set the playback order and duration per state; supports normal and bus modes.</li>
+    <li>Screens can be duplicated, deleted, reordered and looped.</li>
+  </ul>
+
+  <h3>5. Slots and canvas</h3>
+  <ul>
+    <li>Slots define the texture area and pos / offsets; use “Auto slots” or adjust manually.</li>
+    <li>The canvas supports zoom, pan and snapping; a grid and safe area can be shown.</li>
+    <li>Canvas partitions let several regions of one slot run asynchronously with their own clocks, optionally fixed to a state.</li>
+  </ul>
+
+  <h3>6. Editing elements</h3>
+  <ul>
+    <li>Add text, station text (horizontal/vertical/diagonal), images, slideshows, video, flash boards, interchange labels, shapes and the catalog shape library.</li>
+    <li>Select and multi-select with a marquee or Shift; elements of the same kind can be edited in bulk.</li>
+    <li>Move, scale, rotate and snap; hold Shift while dragging to scale symmetrically.</li>
+    <li>Layer order (raise/lower/front/back), duplicate, group and the arrange menu; motion paths can be edited on the canvas.</li>
+  </ul>
+
+  <h3>7. Inspector details</h3>
+  <ul>
+    <li><strong>Basic</strong>: name, position and size, opacity, rotation, visibility.</li>
+    <li><strong>Text</strong>: content and placeholders (<code>{route}</code> <code>{destination}</code> <code>{nextStation}</code> <code>{currentStation}</code> <code>{stationUp}</code> <code>{stationDown}</code> <code>{stationIndex}</code> <code>{direction}</code> <code>{platform}</code> <code>{time}</code> <code>{speed}</code> <code>{door}</code> <code>{temperature}</code> <code>{interchange}</code>), fonts and non-CJK font, size, horizontal/vertical scale, overflow handling, bold/italic/underline, color and alignment.</li>
+    <li><strong>Scrolling</strong>: speed, mode (continuous / alternate / continuous with gap / alternate with pause / first-to-last / rotate fixed), gap, insets, start/end pause, fixed-when-fits.</li>
+    <li><strong>Station text</strong>: direction, both-direction two lines, show all stations, upcoming only, station slicing (including odd / even), name language, past/current/next/future colors.</li>
+    <li><strong>Shapes</strong>: fill, border, corner radius, line width; the catalog shape library lets you switch shapes.</li>
+    <li><strong>Gradients</strong>: text / fill / stroke / line, with styles (linear / radial / angular / reflected / diamond), multiple stops (add, remove, position, color), angle, reverse, scale and opacity.</li>
+    <li><strong>Animation</strong>: enter, exit, emphasis and motion paths (presets or custom points), plus duration, delay and emphasis color.</li>
+    <li><strong>Effects</strong>: blend modes, shadow, reflection, glow and soft edge, applied to both preview and export.</li>
+    <li><strong>Conditions</strong>: triggers (doors, direction, station n, time, speed, temperature, custom values, display state) and actions (show/hide, speed, color, scale, motion path), with optional additional conditions.</li>
+  </ul>
+
+  <h3>8. Masters and partitions</h3>
+  <ul>
+    <li>Master elements draw beneath screen elements and can belong to a partition to appear in each frame.</li>
+    <li>Partitions use their own clock and frame sequence for asynchronous display within one slot.</li>
+  </ul>
+
+  <h3>9. Live preview</h3>
+  <ul>
+    <li>Plays the screen for the selected state and time, making it easy to verify animation, scrolling and conditions.</li>
+  </ul>
+
+  <h3>10. Export</h3>
+  <ul>
+    <li>Export a full resource pack or LCD-only resources; optionally include images and fonts.</li>
+    <li>Supports the MTR resource layout and namespaces; the exported script shares the editor's rendering rules.</li>
+  </ul>
+
+  <h3>11. Find and replace</h3>
+  <ul>
+    <li>Ctrl+H opens find &amp; replace with scopes: a single partition, the whole canvas, the current state or global, and an optional specific part; replacement also updates element text.</li>
+  </ul>
+
+  <h3>12. Languages and help</h3>
+  <ul>
+    <li>The UI supports 9 languages via “View → Language”.</li>
+    <li>F1 opens the full manual; the Help menu opens this multilingual guide.</li>
+  </ul>
+</section>
+
+<!-- ================= 日本語（完全版） ================= -->
+<section class="lang" data-lang="jp">
+  <div class="card">
+    <h2>MTR LCD エディター · 使い方 <span class="badge">完全版</span></h2>
+    <p class="lead">プロジェクト、状態、スロット、要素、プロパティ、グラデーション、アニメーション、プレビュー、書き出しを網羅します。</p>
+  </div>
+
+  <h3>1. はじめに</h3>
+  <ul>
+    <li>アプリを開き、「新規プロジェクト」「テンプレートから作成」、または「開く / slots.json から読み込み / JS から編集可能なプロジェクトを作成」を選びます。</li>
+    <li>左側で画面を作成し、ツールバーからテキスト、駅名テキスト、画像、スライドショー、閃灯図、乗り換えラベル、図形を追加します。</li>
+    <li>右側のプロパティで位置、サイズ、色、フォント、アニメーション、条件を調整します。</li>
+    <li>「リアルタイムプレビュー」で各状態を確認し、「リソースパックを書き出し」ます。</li>
+  </ul>
+
+  <h3>2. プロジェクト管理</h3>
+  <ul>
+    <li>新規 / 開く / 保存 / 名前を付けて保存。「プロジェクト設定」でテクスチャサイズ、サンプル駅・路線、言語などを設定します。</li>
+    <li>元に戻す / やり直しと履歴パネル。フォント、画像、JS スクリプトの読み込みに対応します。</li>
+    <li>ショートカット：Ctrl+Z 元に戻す、Ctrl+Y やり直し。</li>
+  </ul>
+
+  <h3>3. 画面構成</h3>
+  <ul>
+    <li>上部：メニューとツールバー（要素・整列・配置・マスター）。</li>
+    <li>左側：表示状態 / 画面 / スロット / レイヤー。</li>
+    <li>中央：LCD キャンバス（ズーム・ドラッグ・スナップ・複数選択）。</li>
+    <li>右側：プロパティ（形状 / テキスト / アニメーション）。下部：ステータスバー。</li>
+  </ul>
+
+  <h3>4. 表示状態と画面</h3>
+  <ul>
+    <li>発車・走行・接近・到着などの表示状態ごとに、独立した画面とフレーム列を持ちます。</li>
+    <li>状態ごとに画面の再生順と時間を設定できます。通常モード / バスモードに対応します。</li>
+    <li>画面は複製・削除・並べ替え・ループ再生が可能です。</li>
+  </ul>
+
+  <h3>5. スロットとキャンバス</h3>
+  <ul>
+    <li>スロットはテクスチャ領域と pos / offsets を定義します。「slots 自動設定」で自動計算するか手動調整します。</li>
+    <li>キャンバスはズーム・パン・スナップに対応し、グリッドとセーフエリアを表示できます。</li>
+    <li>キャンバス分割：1 つのスロット内の複数領域を、独自の時計で非同期再生できます（固定状態も指定可能）。</li>
+  </ul>
+
+  <h3>6. 要素の編集</h3>
+  <ul>
+    <li>テキスト、駅名テキスト（横・縦・斜め）、画像、スライドショー、動画、閃灯図、乗り換えラベル、図形、プリセット図形ライブラリを追加できます。</li>
+    <li>範囲選択や Shift で複数選択。同種の要素はまとめてプロパティ変更できます。</li>
+    <li>移動・拡大縮小・回転・スナップ。Shift を押しながらドラッグすると対称に拡大縮小します。</li>
+    <li>階層（前面へ/背面へ/最前面/最背面）、複製、グループ、配置メニュー。動作パスはキャンバス上で編集できます。</li>
+  </ul>
+
+  <h3>7. プロパティ詳細</h3>
+  <ul>
+    <li><strong>基本</strong>：名前、位置とサイズ、不透明度、回転、表示。</li>
+    <li><strong>テキスト</strong>：内容とプレースホルダー（<code>{route}</code> <code>{destination}</code> <code>{nextStation}</code> <code>{currentStation}</code> <code>{stationUp}</code> <code>{stationDown}</code> <code>{stationIndex}</code> <code>{direction}</code> <code>{platform}</code> <code>{time}</code> <code>{speed}</code> <code>{door}</code> <code>{temperature}</code> <code>{interchange}</code> など）、フォント／非CJKフォント、サイズ、横縦倍率、はみ出し処理、太字・斜体・下線、色、配置。</li>
+    <li><strong>スクロール</strong>：速度、方式（連続 / 交互 / 間隔付き連続 / 休止付き交互 / 先頭から末尾 / 順番に固定表示）、間隔、開始・終了インセット、前後停止、収まる場合は固定表示。</li>
+    <li><strong>駅名テキスト</strong>：駅方向、上下 2 行、すべての駅を表示、接近駅のみ、駅の分割（奇数 / 偶数を含む）、駅名言語、通過/現在/次/未来の色。</li>
+    <li><strong>図形</strong>：塗り、枠線、角丸、線幅。プリセット図形ライブラリで形状を切り替えできます。</li>
+    <li><strong>グラデーション</strong>：テキスト / 塗り / 枠線 / 線。種類（線形 / 放射状 / 角度 / 対称 / ひし形）、複数カラーストップ（追加・削除・位置・色）、角度、反転、倍率、不透明度。</li>
+    <li><strong>アニメーション</strong>：開始・終了・強調・動作パス（プリセットまたはカスタム点）、時間、遅延、強調色。</li>
+    <li><strong>効果</strong>：ブレンドモード、影、映り込み、発光、ぼかし。プレビューと書き出しの両方に反映されます。</li>
+    <li><strong>条件</strong>：トリガー（ドア、進行方向、n 番目の駅、時刻、速度、温度、カスタム値、表示状態など）と動作（表示/非表示、速度、色、サイズ変更、動作パス）。追加条件も設定できます。</li>
+  </ul>
+
+  <h3>8. マスターと分割</h3>
+  <ul>
+    <li>マスター要素は画面要素の下に描画され、分割に属するとそのフレームごとに表示されます。</li>
+    <li>分割は独自の時計とフレーム列で、1 つのスロット内を非同期表示します。</li>
+  </ul>
+
+  <h3>9. リアルタイムプレビュー</h3>
+  <ul>
+    <li>選択した状態と時間で画面を再生し、アニメーション・スクロール・条件を確認できます。</li>
+  </ul>
+
+  <h3>10. 書き出し</h3>
+  <ul>
+    <li>完全なリソースパック、または LCD のみを書き出せます。画像・フォントの同梱も選択できます。</li>
+    <li>MTR のリソース配置と名前空間に対応し、書き出したスクリプトはエディターと同じ描画規則を使います。</li>
+  </ul>
+
+  <h3>11. 検索と置換</h3>
+  <ul>
+    <li>Ctrl+H で検索と置換を開きます。範囲は単一分割・キャンバス全体・現在の状態・全体から選べ、対象部分も指定できます。置換は要素のテキストも変更します。</li>
+  </ul>
+
+  <h3>12. 言語とヘルプ</h3>
+  <ul>
+    <li>UI は 9 言語に対応し、「表示 → 言語」で切り替えます。</li>
+    <li>F1 で完全なマニュアルを開きます。ヘルプメニューからこの多言語ガイドを開けます。</li>
+  </ul>
+</section>
+
+<!-- ================= 한국어（전체) ================= -->
+<section class="lang" data-lang="kr">
+  <div class="card">
+    <h2>MTR LCD 편집기 · 사용 설명 <span class="badge">전체</span></h2>
+    <p class="lead">프로젝트, 상태, 슬롯, 요소, 속성, 그라데이션, 애니메이션, 미리보기, 내보내기를 모두 다룹니다.</p>
+  </div>
+
+  <h3>1. 빠른 시작</h3>
+  <ul>
+    <li>앱을 열고 "새 프로젝트", "템플릿에서 새로 만들기", 또는 "열기 / slots.json에서 가져오기 / JS에서 편집 가능한 프로젝트 생성"을 선택합니다.</li>
+    <li>왼쪽에서 화면을 만들고 도구 모음에서 텍스트, 역명 텍스트, 이미지, 슬라이드쇼, 점등도, 환승 라벨, 도형을 추가합니다.</li>
+    <li>오른쪽 속성에서 위치, 크기, 색, 글꼴, 애니메이션, 조건을 조정합니다.</li>
+    <li>"실시간 미리보기"로 각 상태를 확인한 뒤 "리소스 팩 내보내기"를 실행합니다.</li>
+  </ul>
+
+  <h3>2. 프로젝트 관리</h3>
+  <ul>
+    <li>새로 만들기 / 열기 / 저장 / 다른 이름으로 저장. "프로젝트 설정"에서 텍스처 크기, 예시 역·노선, 언어 등을 설정합니다.</li>
+    <li>실행 취소 / 다시 실행 및 기록 패널. 글꼴, 이미지, JS 스크립트 가져오기를 지원합니다.</li>
+    <li>단축키: Ctrl+Z 실행 취소, Ctrl+Y 다시 실행.</li>
+  </ul>
+
+  <h3>3. 화면 구성</h3>
+  <ul>
+    <li>상단: 메뉴와 도구 모음(요소·정렬·배치·마스터).</li>
+    <li>왼쪽: 표시 상태 / 화면 / 슬롯 / 레이어.</li>
+    <li>가운데: LCD 캔버스(확대·드래그·스냅·다중 선택).</li>
+    <li>오른쪽: 속성(모양 / 텍스트 / 애니메이션). 하단: 상태 표시줄.</li>
+  </ul>
+
+  <h3>4. 표시 상태와 화면</h3>
+  <ul>
+    <li>출발·운행·접근·도착 등 각 표시 상태는 자체 화면과 프레임 시퀀스를 가집니다.</li>
+    <li>상태별로 화면 재생 순서와 시간을 설정할 수 있으며 일반 모드 / 버스 모드를 지원합니다.</li>
+    <li>화면은 복제·삭제·순서 변경·반복 재생이 가능합니다.</li>
+  </ul>
+
+  <h3>5. 슬롯과 캔버스</h3>
+  <ul>
+    <li>슬롯은 텍스처 영역과 pos / offsets을 정의하며 "slots 자동 설정"으로 자동 계산하거나 수동 조정합니다.</li>
+    <li>캔버스는 확대·이동·스냅을 지원하고 그리드와 안전 영역을 표시할 수 있습니다.</li>
+    <li>캔버스 분할: 한 슬롯의 여러 영역을 각자의 시계로 비동기 재생하며 고정 상태도 지정할 수 있습니다.</li>
+  </ul>
+
+  <h3>6. 요소 편집</h3>
+  <ul>
+    <li>텍스트, 역명 텍스트(가로·세로·대각), 이미지, 슬라이드쇼, 동영상, 점등도, 환승 라벨, 도형, 프리셋 도형 라이브러리를 추가합니다.</li>
+    <li>범위 선택이나 Shift로 다중 선택하며, 같은 종류의 요소는 속성을 일괄 변경할 수 있습니다.</li>
+    <li>이동·크기 조절·회전·스냅. Shift를 누른 채 드래그하면 대칭으로 크기 조절됩니다.</li>
+    <li>레이어 순서(앞/뒤/맨 앞/맨 뒤), 복제, 그룹, 배치 메뉴. 동작 경로는 캔버스에서 편집합니다.</li>
+  </ul>
+
+  <h3>7. 속성 상세</h3>
+  <ul>
+    <li><strong>기본</strong>: 이름, 위치와 크기, 불투명도, 회전, 표시.</li>
+    <li><strong>텍스트</strong>: 내용과 자리표시자(<code>{route}</code> <code>{destination}</code> <code>{nextStation}</code> <code>{currentStation}</code> <code>{stationUp}</code> <code>{stationDown}</code> <code>{stationIndex}</code> <code>{direction}</code> <code>{platform}</code> <code>{time}</code> <code>{speed}</code> <code>{door}</code> <code>{temperature}</code> <code>{interchange}</code>), 글꼴/비CJK 글꼴, 크기, 가로·세로 배율, 넘침 처리, 굵게·기울임·밑줄, 색, 정렬.</li>
+    <li><strong>스크롤</strong>: 속도, 방식(연속 / 교대 / 간격 있는 연속 / 휴지 있는 교대 / 처음부터 끝까지 / 번갈아 고정 재생), 간격, 시작·끝 여백, 전후 정지, 영역에 들어오면 고정 표시.</li>
+    <li><strong>역명 텍스트</strong>: 역 방향, 상하행 두 줄, 모든 역 표시, 곧 도착 역만, 역 구간(홀수/짝수 포함), 역명 언어, 지나간/현재/다음/미래 색상.</li>
+    <li><strong>도형</strong>: 채우기, 테두리, 모서리 반경, 선 두께. 프리셋 도형 라이브러리로 도형을 전환할 수 있습니다.</li>
+    <li><strong>그라데이션</strong>: 텍스트 / 채우기 / 테두리 / 선. 스타일(선형 / 방사형 / 각도 / 대칭 / 마름모), 여러 색상 중지(추가·삭제·위치·색), 각도, 반전, 배율, 불투명도.</li>
+    <li><strong>애니메이션</strong>: 시작·종료·강조·동작 경로(프리셋 또는 사용자 지정 점), 시간, 지연, 강조 색.</li>
+    <li><strong>효과</strong>: 혼합 모드, 그림자, 반사, 발광, 가장자리 흐림. 미리보기와 내보내기에 모두 적용됩니다.</li>
+    <li><strong>조건</strong>: 트리거(도어, 진행 방향, n번째 역, 시각, 속도, 온도, 사용자 값, 표시 상태 등)와 동작(표시/숨김, 속도, 색, 크기 변경, 동작 경로). 추가 조건도 설정할 수 있습니다.</li>
+  </ul>
+
+  <h3>8. 마스터와 분할</h3>
+  <ul>
+    <li>마스터 요소는 화면 요소 아래에 그려지며, 분할에 속하면 해당 분할의 각 프레임에 표시됩니다.</li>
+    <li>분할은 자체 시계와 프레임 시퀀스로 한 슬롯 안에서 비동기 표시를 구현합니다.</li>
+  </ul>
+
+  <h3>9. 실시간 미리보기</h3>
+  <ul>
+    <li>선택한 상태와 시간으로 화면을 재생하여 애니메이션, 스크롤, 조건을 확인합니다.</li>
+  </ul>
+
+  <h3>10. 내보내기</h3>
+  <ul>
+    <li>전체 리소스 팩 또는 LCD 리소스만 내보낼 수 있으며 이미지·글꼴 포함 여부를 선택합니다.</li>
+    <li>MTR 리소스 배치와 네임스페이스를 지원하며, 내보낸 스크립트는 편집기와 같은 렌더링 규칙을 사용합니다.</li>
+  </ul>
+
+  <h3>11. 찾기 및 바꾸기</h3>
+  <ul>
+    <li>Ctrl+H로 찾기 및 바꾸기를 열며, 범위는 단일 분할·전체 캔버스·현재 상태·전체에서 선택하고 특정 부분도 지정할 수 있습니다. 바꾸기는 요소 텍스트도 변경합니다.</li>
+  </ul>
+
+  <h3>12. 언어와 도움말</h3>
+  <ul>
+    <li>UI는 9개 언어를 지원하며 "보기 → 언어"에서 전환합니다.</li>
+    <li>F1로 전체 설명서를 열고, 도움말 메뉴에서 이 다국어 안내를 열 수 있습니다.</li>
+  </ul>
+</section>
+
+<!-- ================= ไทย（ย่อ） ================= -->
+<section class="lang" data-lang="th">
+  <div class="card">
+    <h2>MTR LCD Editor · คู่มือฉบับย่อ <span class="badge">ย่อ</span></h2>
+    <p class="lead">นี่คือฉบับย่อ ดูฟังก์ชันทั้งหมดได้ที่ "ช่วยเหลือ → วิธีใช้" ในแอป</p>
+  </div>
+
+  <h3>1. เริ่มต้นอย่างรวดเร็ว</h3>
+  <ul>
+    <li>เปิดแอปแล้วเลือก "โปรเจกต์ใหม่" หรือ "สร้างจากแม่แบบ"</li>
+    <li>สร้างหน้าจอทางซ้าย แล้วเพิ่มข้อความ รูปภาพ หรือรูปทรงจากแถบเครื่องมือ</li>
+    <li>ปรับตำแหน่ง ขนาด สี และแบบอักษรในแผงคุณสมบัติทางขวา</li>
+    <li>ตรวจสอบด้วย "ตัวอย่างสด" แล้ว "ส่งออกชุดทรัพยากร"</li>
+  </ul>
+
+  <h3>2. ภาพรวมอินเทอร์เฟซ</h3>
+  <ul>
+    <li>ด้านบน: เมนูและแถบเครื่องมือ (องค์ประกอบ การจัดแนว การจัดวาง มาสเตอร์)</li>
+    <li>ด้านซ้าย: สถานะการแสดงผล / หน้าจอ / ช่อง / เลเยอร์</li>
+    <li>ตรงกลาง: แคนวาส LCD รองรับการลาก ซูม การดูดติด และเลือกหลายชิ้น</li>
+    <li>ด้านขวา: คุณสมบัติ (รูปทรง / ข้อความ / แอนิเมชัน)</li>
+  </ul>
+
+  <h3>3. องค์ประกอบและคุณสมบัติ</h3>
+  <ul>
+    <li>ข้อความรองรับตัวแทน เช่น <code>{route}</code>, <code>{currentStation}</code>, <code>{nextStation}</code>, <code>{time}</code></li>
+    <li>เลือกองค์ประกอบชนิดเดียวกันหลายชิ้นเพื่อแก้ไขคุณสมบัติพร้อมกัน</li>
+    <li>รูปทรงตั้งค่าการเติม เส้นขอบ มุมโค้ง และความหนาเส้นได้</li>
+  </ul>
+
+  <h3>4. การไล่ระดับสี</h3>
+  <ul>
+    <li>ใช้ไล่ระดับได้กับข้อความ การเติมรูปทรง และเส้นขอบ / เส้น</li>
+    <li>รูปแบบ: เชิงเส้น รัศมี มุม สะท้อน และสี่เหลี่ยมขนมเปียกปูน</li>
+    <li>เพิ่ม/ลบจุดสี ลากเพื่อย้าย และตั้งค่ามุม ย้อนกลับ มาตราส่วน และความทึบ</li>
+  </ul>
+
+  <h3>5. สถานะ หน้าจอ และช่อง</h3>
+  <ul>
+    <li>สถานะการแสดงผล (ออกตัว วิ่ง เข้าใกล้ ถึงสถานี ฯลฯ) มีหน้าจอของตนเอง</li>
+    <li>ช่องกำหนดพื้นที่เท็กซ์เจอร์และ pos / offsets ซึ่งคำนวณอัตโนมัติได้</li>
+    <li>การแบ่งแคนวาสทำให้หลายพื้นที่ในช่องเดียวเล่นแบบอะซิงโครนัสได้</li>
+  </ul>
+
+  <h3>6. ตัวอย่างและการส่งออก</h3>
+  <ul>
+    <li>ตัวอย่างสดเล่นตามสถานะและเวลาที่เลือก</li>
+    <li>ส่งออกเป็นชุดทรัพยากรเต็มหรือเฉพาะ LCD และรวมรูปภาพกับแบบอักษรได้</li>
+  </ul>
+
+  <h3>7. เคล็ดลับ</h3>
+  <ul>
+    <li>คีย์ลัด: Ctrl+Z / Ctrl+Y เลิกทำ/ทำซ้ำ, Ctrl+H ค้นหาและแทนที่, F1 เปิดคู่มือ</li>
+    <li>เอดิเตอร์และสคริปต์ที่ส่งออกใช้กฎการวาดเดียวกัน จึงเห็นอย่างไรได้อย่างนั้น</li>
+  </ul>
+</section>
+
+<!-- ================= Русский（кратко） ================= -->
+<section class="lang" data-lang="ru">
+  <div class="card">
+    <h2>MTR LCD Editor · Краткое руководство <span class="badge">Кратко</span></h2>
+    <p class="lead">Это краткая версия. Полное описание — в меню «Справка → Руководство».</p>
+  </div>
+
+  <h3>1. Быстрый старт</h3>
+  <ul>
+    <li>Откройте приложение и выберите «Новый проект» или «Создать из шаблона».</li>
+    <li>Создайте экран слева и добавьте текст, изображения или фигуры с панели инструментов.</li>
+    <li>Настройте положение, размер, цвет и шрифт в инспекторе справа.</li>
+    <li>Проверьте результат в «Живом просмотре» и выполните «Экспорт ресурспака».</li>
+  </ul>
+
+  <h3>2. Обзор интерфейса</h3>
+  <ul>
+    <li>Сверху: меню и панель инструментов (элементы, выравнивание, порядок, мастер).</li>
+    <li>Слева: состояния / экраны / слоты / слои.</li>
+    <li>По центру: холст LCD с перетаскиванием, масштабом, привязкой и мультивыбором.</li>
+    <li>Справа: инспектор с вкладками «Фигура / Текст / Анимация».</li>
+  </ul>
+
+  <h3>3. Элементы и свойства</h3>
+  <ul>
+    <li>Текст поддерживает заполнители: <code>{route}</code>, <code>{currentStation}</code>, <code>{nextStation}</code>, <code>{time}</code>.</li>
+    <li>Выбрав несколько однотипных элементов, можно менять свойства сразу у всех.</li>
+    <li>У фигур есть заливка, обводка, скругление и толщина линии.</li>
+  </ul>
+
+  <h3>4. Градиенты</h3>
+  <ul>
+    <li>Градиент доступен для текста, заливки фигур и обводки / линий.</li>
+    <li>Стили: линейный, радиальный, угловой, симметричный, ромб.</li>
+    <li>Добавляйте и удаляйте стоп-точки, перетаскивайте их, задавайте угол, инверсию, масштаб и непрозрачность.</li>
+  </ul>
+
+  <h3>5. Состояния, экраны и слоты</h3>
+  <ul>
+    <li>У каждого состояния (отправление, движение, приближение, прибытие…) свои экраны.</li>
+    <li>Слоты задают область текстуры и pos / offsets; их можно рассчитать автоматически.</li>
+    <li>Разбиение холста позволяет нескольким областям одного слота проигрываться асинхронно.</li>
+  </ul>
+
+  <h3>6. Просмотр и экспорт</h3>
+  <ul>
+    <li>Живой просмотр воспроизводит экран для выбранного состояния и времени.</li>
+    <li>Экспорт создаёт полный ресурспак или только LCD; можно включить изображения и шрифты.</li>
+  </ul>
+
+  <h3>7. Советы</h3>
+  <ul>
+    <li>Горячие клавиши: Ctrl+Z / Ctrl+Y — отмена/повтор, Ctrl+H — поиск и замена, F1 — руководство.</li>
+    <li>Редактор и экспортируемый скрипт используют одни правила отрисовки.</li>
+  </ul>
+</section>
+
+<!-- ================= Deutsch（kurz） ================= -->
+<section class="lang" data-lang="de">
+  <div class="card">
+    <h2>MTR LCD Editor · Kurzanleitung <span class="badge">Kurz</span></h2>
+    <p class="lead">Dies ist eine Kurzfassung. Die vollständige Anleitung finden Sie unter „Hilfe → Benutzerhandbuch“.</p>
+  </div>
+
+  <h3>1. Schnellstart</h3>
+  <ul>
+    <li>App öffnen und „Neues Projekt“ oder „Aus Vorlage erstellen“ wählen.</li>
+    <li>Links einen Bildschirm anlegen und Text, Bilder oder Formen aus der Werkzeugleiste hinzufügen.</li>
+    <li>Position, Größe, Farbe und Schrift im Inspector rechts anpassen.</li>
+    <li>Mit „Live-Vorschau“ prüfen und dann „Ressourcenpaket exportieren“.</li>
+  </ul>
+
+  <h3>2. Oberfläche</h3>
+  <ul>
+    <li>Oben: Menü und Werkzeugleiste (Elemente, Ausrichtung, Anordnen, Master).</li>
+    <li>Links: Anzeigezustände / Bildschirme / Slots / Ebenen.</li>
+    <li>Mitte: LCD-Arbeitsfläche mit Ziehen, Zoom, Einrasten und Mehrfachauswahl.</li>
+    <li>Rechts: Inspector mit „Form / Text / Animation“.</li>
+  </ul>
+
+  <h3>3. Elemente und Eigenschaften</h3>
+  <ul>
+    <li>Text unterstützt Platzhalter wie <code>{route}</code>, <code>{currentStation}</code>, <code>{nextStation}</code>, <code>{time}</code>.</li>
+    <li>Mehrere Elemente gleichen Typs lassen sich gemeinsam bearbeiten.</li>
+    <li>Formen bieten Füllung, Rahmen, Eckenradius und Linienstärke.</li>
+  </ul>
+
+  <h3>4. Farbverläufe</h3>
+  <ul>
+    <li>Verläufe für Text, Formfüllung und Rahmen / Linien.</li>
+    <li>Stile: linear, radial, Winkel, gespiegelt, Raute.</li>
+    <li>Farbstopps hinzufügen/entfernen, per Ziehen verschieben und Winkel, Umkehren, Größe und Deckkraft einstellen.</li>
+  </ul>
+
+  <h3>5. Zustände, Bildschirme und Slots</h3>
+  <ul>
+    <li>Anzeigezustände (Abfahrt, Fahrt, Annäherung, Ankunft …) haben eigene Bildschirme.</li>
+    <li>Slots definieren Texturbereich und pos / offsets und lassen sich automatisch berechnen.</li>
+    <li>Bereichsaufteilung erlaubt asynchrones Abspielen mehrerer Bereiche eines Slots.</li>
+  </ul>
+
+  <h3>6. Vorschau und Export</h3>
+  <ul>
+    <li>Die Live-Vorschau spielt den Bildschirm für den gewählten Zustand und Zeitpunkt ab.</li>
+    <li>Export als vollständiges Ressourcenpaket oder nur LCD, optional mit Bildern und Schriften.</li>
+  </ul>
+
+  <h3>7. Tipps</h3>
+  <ul>
+    <li>Tastenkürzel: Ctrl+Z / Ctrl+Y Rückgängig/Wiederholen, Ctrl+H Suchen &amp; Ersetzen, F1 Anleitung.</li>
+    <li>Editor und exportiertes Skript nutzen dieselben Zeichenregeln.</li>
+  </ul>
+</section>
+
+<!-- ================= Français（court） ================= -->
+<section class="lang" data-lang="fr">
+  <div class="card">
+    <h2>MTR LCD Editor · Guide rapide <span class="badge">Court</span></h2>
+    <p class="lead">Version abrégée. Le manuel complet se trouve dans « Aide → Manuel d'utilisation ».</p>
+  </div>
+
+  <h3>1. Démarrage rapide</h3>
+  <ul>
+    <li>Ouvrez l'application et choisissez « Nouveau projet » ou « Nouveau depuis modèle ».</li>
+    <li>Créez un écran à gauche, puis ajoutez texte, images ou formes depuis la barre d'outils.</li>
+    <li>Réglez position, taille, couleur et police dans l'inspecteur à droite.</li>
+    <li>Vérifiez avec « Aperçu en direct », puis « Exporter le pack de ressources ».</li>
+  </ul>
+
+  <h3>2. Interface</h3>
+  <ul>
+    <li>En haut : menu et barre d'outils (éléments, alignement, disposition, master).</li>
+    <li>À gauche : états / écrans / emplacements / calques.</li>
+    <li>Au centre : canevas LCD avec glisser, zoom, magnétisme et sélection multiple.</li>
+    <li>À droite : inspecteur « Forme / Texte / Animation ».</li>
+  </ul>
+
+  <h3>3. Éléments et propriétés</h3>
+  <ul>
+    <li>Le texte accepte des variables comme <code>{route}</code>, <code>{currentStation}</code>, <code>{nextStation}</code>, <code>{time}</code>.</li>
+    <li>Sélectionnez plusieurs éléments du même type pour modifier leurs propriétés en lot.</li>
+    <li>Les formes offrent remplissage, contour, rayon d'angle et épaisseur de trait.</li>
+  </ul>
+
+  <h3>4. Dégradés de couleur</h3>
+  <ul>
+    <li>Dégradés pour le texte, le remplissage des formes et les contours / lignes.</li>
+    <li>Styles : linéaire, radial, angulaire, symétrique et losange.</li>
+    <li>Ajoutez/supprimez des arrêts, faites-les glisser et réglez angle, inversion, échelle et opacité.</li>
+  </ul>
+
+  <h3>5. États, écrans et emplacements</h3>
+  <ul>
+    <li>Chaque état d'affichage (départ, circulation, approche, arrivée…) a ses propres écrans.</li>
+    <li>Les emplacements définissent la zone de texture et pos / offsets, calculables automatiquement.</li>
+    <li>Le découpage du canevas permet une lecture asynchrone de plusieurs zones d'un même emplacement.</li>
+  </ul>
+
+  <h3>6. Aperçu et export</h3>
+  <ul>
+    <li>L'aperçu en direct joue l'écran pour l'état et le temps choisis.</li>
+    <li>Exportez un pack complet ou les ressources LCD seules, avec images et polices en option.</li>
+  </ul>
+
+  <h3>7. Astuces</h3>
+  <ul>
+    <li>Raccourcis : Ctrl+Z / Ctrl+Y annuler/rétablir, Ctrl+H rechercher &amp; remplacer, F1 manuel.</li>
+    <li>L'éditeur et le script exporté partagent les mêmes règles de rendu.</li>
+  </ul>
+</section>
+</main>
+
+<footer>MTR LCD Editor · Multilingual guide (full: 简中 / 繁中 / EN / JP / KR; concise: TH / RU / DE / FR)</footer>
+
+<script>
+(function () {
+  var select = document.getElementById('langSelect');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.lang'));
+  var titles = {
+    cn: 'MTR LCD 编辑器 · 使用说明',
+    tc: 'MTR LCD 編輯器 · 使用說明',
+    en: 'MTR LCD Editor · User Guide',
+    jp: 'MTR LCD エディター · 使い方',
+    kr: 'MTR LCD 편집기 · 사용 설명',
+    th: 'MTR LCD Editor · คู่มือฉบับย่อ',
+    ru: 'MTR LCD Editor · Краткое руководство',
+    de: 'MTR LCD Editor · Kurzanleitung',
+    fr: 'MTR LCD Editor · Guide rapide'
+  };
+
+  function apply(lang) {
+    var found = false;
+    sections.forEach(function (sec) {
+      var on = sec.getAttribute('data-lang') === lang;
+      sec.classList.toggle('active', on);
+      if (on) found = true;
+    });
+    if (!found) {
+      lang = 'en';
+      sections.forEach(function (sec) {
+        sec.classList.toggle('active', sec.getAttribute('data-lang') === 'en');
+      });
+    }
+    select.value = lang;
+    document.documentElement.lang = lang;
+    document.title = titles[lang] || titles.en;
+    document.getElementById('docTitle').textContent = titles[lang] || titles.en;
+  }
+
+  function detect() {
+    var raw = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    if (raw.indexOf('zh') === 0) return raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('hant') >= 0 ? 'tc' : 'cn';
+    if (raw.indexOf('ja') === 0) return 'jp';
+    if (raw.indexOf('ko') === 0) return 'kr';
+    if (raw.indexOf('th') === 0) return 'th';
+    if (raw.indexOf('ru') === 0) return 'ru';
+    if (raw.indexOf('de') === 0) return 'de';
+    if (raw.indexOf('fr') === 0) return 'fr';
+    return 'en';
+  }
+
+  select.addEventListener('change', function () { apply(select.value); });
+  apply(detect());
+})();
+</script>
+</body>
+</html>
